@@ -1,0 +1,102 @@
+/* Scent Bird — Native Cross-Document View Transitions
+   Zero-flash crossfade: old page stays solid underneath while new page fades in on top */
+
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --vt-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  background-color: #fbf9f6;
+}
+
+html:has(body.mode-quiz) {
+  background-color: #000000;
+}
+
+::view-transition {
+  background-color: #f2efeb;
+}
+
+html:has(body.mode-quiz)::view-transition {
+  background-color: #000000;
+}
+
+/* Keep the shared top bar anchored across Home <-> Catalog */
+.site-header,
+.top {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+  animation: sb-page-out 300ms var(--vt-ease-out) both;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: sb-page-in 320ms var(--vt-ease-out) both;
+}
+
+::view-transition-old(site-header) {
+  z-index: 3;
+  animation: none;
+}
+
+::view-transition-new(site-header) {
+  z-index: 4;
+  animation: sb-fade-in 240ms var(--vt-ease-out) both;
+}
+
+/* Old page stays opaque (no white flash through empty canvas) */
+@keyframes sb-page-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(0.985);
+  }
+}
+
+@keyframes sb-page-in {
+  from {
+    opacity: 0;
+    transform: scale(1.012);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sb-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root) {
+    animation: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: sb-fade-in 180ms ease both;
+  }
+
+  ::view-transition-new(site-header) {
+    animation-duration: 160ms;
+  }
+}

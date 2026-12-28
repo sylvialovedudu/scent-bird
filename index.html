@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scent Bird</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/home.css?v=8" />
+    <link rel="stylesheet" href="/src/styles/transitions.css?v=3" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header">
+      <a class="header-brand" href="/index.html">Scent Bird</a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="/catalog.html">Library</a>
+        <a href="/quiz.html">Scent Test</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <img class="hero-bg" src="/public/home/hero.png" alt="" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-content">
+          <h1 class="hero-title" data-blur-text="once" data-stagger="42">
+            Scents That Tell Your Story
+          </h1>
+          <p class="hero-sub">
+            Discover fragrances that resonate with who you are<br />
+            and who you’re becoming.
+          </p>
+          <a class="btn-primary" href="/quiz.html">Take the Scent Test</a>
+        </div>
+      </section>
+
+      <!-- Statement + Ambi-style 3D Scroll Ingredient Fly-Through -->
+      <section class="ingredient-tunnel" id="ingredient-tunnel">
+        <div class="ingredient-sticky">
+          <div class="ing-layer" id="ing-layer" aria-label="Fragrance ingredients">
+            <a class="ing-card" href="/catalog.html?note=Bergamot" data-x="-34" data-y="-22" data-r="-6" data-start="0.00">
+              <img src="/public/ingredients/bergamot.jpg" alt="Bergamot" />
+              <span class="ing-label">Bergamot</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Rose" data-x="36" data-y="-24" data-r="5" data-start="0.04">
+              <img src="/public/ingredients/rose.jpg" alt="Rose" />
+              <span class="ing-label">Rose</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Vanilla" data-x="-2" data-y="-31" data-r="2" data-start="0.08">
+              <img src="/public/ingredients/vanilla.jpg" alt="Vanilla" />
+              <span class="ing-label">Vanilla</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Sandalwood" data-x="-38" data-y="20" data-r="4" data-start="0.12">
+              <img src="/public/ingredients/sandalwood.jpg" alt="Sandalwood" />
+              <span class="ing-label">Sandalwood</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Amber" data-x="34" data-y="22" data-r="-5" data-start="0.16">
+              <img src="/public/ingredients/amber.jpg" alt="Amber" />
+              <span class="ing-label">Amber</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Patchouli" data-x="4" data-y="30" data-r="-4" data-start="0.20">
+              <img src="/public/ingredients/patchouli.avif" alt="Patchouli" />
+              <span class="ing-label">Patchouli</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Jasmine" data-x="-30" data-y="-18" data-r="5" data-start="0.24">
+              <img src="/public/ingredients/jasmine.jpg" alt="Jasmine" />
+              <span class="ing-label">Jasmine</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Tonka%20Bean" data-x="31" data-y="-19" data-r="-4" data-start="0.28">
+              <img src="/public/ingredients/tonka-bean.jpg" alt="Tonka Bean" />
+              <span class="ing-label">Tonka Bean</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Pink%20Pepper" data-x="-34" data-y="18" data-r="-6" data-start="0.32">
+              <img src="/public/ingredients/pink-pepper.jpg" alt="Pink Pepper" />
+              <span class="ing-label">Pink Pepper</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Iris" data-x="36" data-y="17" data-r="5" data-start="0.36">
+              <img src="/public/ingredients/iris.jpg" alt="Iris" />
+              <span class="ing-label">Iris</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Cedar" data-x="-3" data-y="-29" data-r="4" data-start="0.40">
+              <img src="/public/ingredients/cedar.jpg" alt="Cedar" />
+              <span class="ing-label">Cedar</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Orange%20Blossom" data-x="33" data-y="-23" data-r="-5" data-start="0.44">
+              <img src="/public/ingredients/orange-blossom.jpg" alt="Orange Blossom" />
+              <span class="ing-label">Orange Blossom</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Lavender" data-x="-36" data-y="-16" data-r="6" data-start="0.48">
+              <img src="/public/ingredients/lavender.jpg" alt="Lavender" />
+              <span class="ing-label">Lavender</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Mandarin" data-x="34" data-y="23" data-r="-3" data-start="0.52">
+              <img src="/public/ingredients/mandarin.jpg" alt="Mandarin" />
+              <span class="ing-label">Mandarin</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Vetiver" data-x="-30" data-y="24" data-r="-5" data-start="0.56">
+              <img src="/public/ingredients/vetiver.jpg" alt="Vetiver" />
+              <span class="ing-label">Vetiver</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Lemon" data-x="2" data-y="31" data-r="3" data-start="0.60">
+              <img src="/public/ingredients/lemon.jpg" alt="Lemon" />
+              <span class="ing-label">Lemon</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Grapefruit" data-x="-33" data-y="-22" data-r="-4" data-start="0.64">
+              <img src="/public/ingredients/grapefruit.jpg" alt="Grapefruit" />
+              <span class="ing-label">Grapefruit</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Musk" data-x="35" data-y="-18" data-r="5" data-start="0.68">
+              <img src="/public/ingredients/white-musk.jpg" alt="White Musk" />
+              <span class="ing-label">White Musk</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Tuberose" data-x="-35" data-y="18" data-r="4" data-start="0.71">
+              <img src="/public/ingredients/tuberose.jpg" alt="Tuberose" />
+              <span class="ing-label">Tuberose</span>
+            </a>
+            <a class="ing-card" href="/catalog.html?note=Mint" data-x="3" data-y="-30" data-r="-3" data-start="0.74">
+              <img src="/public/ingredients/mint.jpg" alt="Mint" />
+              <span class="ing-label">Mint</span>
+            </a>
+          </div>
+
+          <h2 class="statement-title" data-blur-text="view" data-stagger="16">
+            The world is full of good smell<br />
+            is it all fit to you?
+          </h2>
+          <p class="statement-foot">
+            The right fragrance is rarely the loudest one in the room.
+          </p>
+        </div>
+      </section>
+
+      <!-- Editorial Band 1 -->
+      <section class="editorial-band">
+        <img class="editorial-bg" src="/public/home/shadow.png" alt="" />
+        <p class="editorial-copy" data-blur-text="view" data-stagger="7">
+          We want to help you find the scent. Perfume is personal. It is not about what is
+          trending or what celebrities wear. It is about that feeling when you catch a whiff
+          of something and think — this is me.
+        </p>
+      </section>
+
+      <!-- Editorial Band 2 -->
+      <section class="editorial-band align-top-right">
+        <img class="editorial-bg" src="/public/home/bottles.png" alt="" />
+        <p class="editorial-copy rise-reveal" data-rise-text>
+          Every bottle begins as soil, petal, peel, and resin. The ingredients are the story
+          before the story.
+        </p>
+      </section>
+
+      <!-- Four Families: Sticky scroll-driven showcase (Floral -> Fresh -> Woody -> Oriental) -->
+      <section class="families" id="families">
+        <h2 class="families-heading">Four Families.</h2>
+
+        <div class="families-track" id="families-track">
+          <div class="families-sticky">
+            <div class="family-index">
+              <div class="family-list" id="family-list">
+                <button type="button" data-idx="0" class="is-active">Floral</button>
+                <button type="button" data-idx="1">Fresh</button>
+                <button type="button" data-idx="2">Woody</button>
+                <button type="button" data-idx="3">Oriental</button>
+              </div>
+              <a class="btn-outlined" id="family-discover-link" href="/catalog.html?family=floral">
+                Discover Now
+                <img src="/public/home/icon-arrow-forward.svg" alt="" />
+              </a>
+            </div>
+
+            <div class="family-desc-stage" id="family-desc-stage">
+              <div class="family-desc-panel is-active" data-idx="0">
+                <h3>The language of petals</h3>
+                <p>
+                  Rose, jasmine, peony, tuberose. Floral fragrances are romantic and immediate
+                  — the scent of being seen, softly.
+                </p>
+              </div>
+              <div class="family-desc-panel" data-idx="1">
+                <h3>A breath of morning.</h3>
+                <p>
+                  Bergamot, mint, sea salt, green tea. Fresh notes feel like opening a window
+                  after rain — clean, awake, beginning.
+                </p>
+              </div>
+              <div class="family-desc-panel" data-idx="2">
+                <h3>Quiet, rooted, warm.</h3>
+                <p>
+                  Sandalwood, cedar, vetiver, oud. Woody fragrances hold the room without
+                  raising their voice. The scent of conviction.
+                </p>
+              </div>
+              <div class="family-desc-panel" data-idx="3">
+                <h3>Spice, resin, and dusk.</h3>
+                <p>
+                  Amber, vanilla, cardamom, incense. Oriental scents are dense and golden —
+                  made for slow evenings and second glances.
+                </p>
+              </div>
+            </div>
+
+            <div class="family-media-stage" id="family-media-stage">
+              <div class="family-slide is-active" data-idx="0">
+                <img src="/public/home/family-floral.png" alt="Floral fragrance mood" />
+              </div>
+              <div class="family-slide" data-idx="1">
+                <img src="/public/home/family-fresh.png" alt="Fresh fragrance mood" />
+              </div>
+              <div class="family-slide" data-idx="2">
+                <img src="/public/home/family-woody.png" alt="Woody fragrance mood" />
+              </div>
+              <div class="family-slide" data-idx="3">
+                <img src="/public/home/family-oriental.png" alt="Oriental fragrance mood" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Quiz CTA -->
+      <section class="cta-band">
+        <p class="cta-copy" data-blur-text="view" data-stagger="8">
+          Ready to find your scent? Take our scent quiz or explore our collection to discover
+          perfumes that feel like they were made for you.
+        </p>
+        <div class="cta-actions">
+          <a class="btn-primary" href="/quiz.html">Take the Scent Test</a>
+          <a class="btn-outlined" href="/catalog.html">Explore Catalog</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-wordmark-mask">
+        <img
+          class="footer-wordmark"
+          id="footer-wordmark"
+          src="/public/home/scent-bird-wordmark.svg"
+          alt="Scent Bird"
+        />
+      </div>
+      <div class="footer-bottom">
+        <span>2026 Scent Bird</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/components/smoothScroll.js?v=2"></script>
+    <script type="module" src="/src/home.js?v=10"></script>
+  </body>
+</html>

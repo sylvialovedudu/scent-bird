@@ -1,0 +1,819 @@
+/* Scent Bird — Discovery Quiz Styles
+   Follows perfume design md.txt tokens:
+   Warm off-white #FBF9F6, card #F2EFEB, ink #27272A, secondary #6F6B65,
+   border #E2DFDA, sharp 0px cards, 999px pill controls, zero shadows. */
+
+:root {
+  --bg-dark: #000000;
+  --ink-dark: #fafafa;
+  --ink-dark-muted: rgba(250, 250, 250, 0.62);
+  --border-dark: rgba(250, 250, 250, 0.28);
+
+  --bg-light: #fbf9f6;
+  --card-light: #f2efeb;
+  --ink-light: #27272a;
+  --ink-light-muted: #6f6b65;
+  --border-light: #e2dfda;
+
+  --font-sans: "Inter Tight", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --radius-pill: 999px;
+  --radius-sharp: 0px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--ink-dark);
+  transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.mode-quiz {
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+}
+
+body.mode-result {
+  background-color: var(--bg-light);
+  color: var(--ink-light);
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* Particle Canvas — Parallax 3D depth layer (BG first in, last out) */
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(0px);
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: center center;
+  transition: opacity 0.92s var(--ease-out), filter 0.92s var(--ease-out),
+    transform 1.05s var(--ease-out);
+  transition-delay: 0ms;
+  will-change: opacity, filter, transform;
+}
+
+#particle-canvas.is-leaving-fwd {
+  opacity: 0;
+  filter: blur(16px);
+  transform: scale(1.26);
+  transition-duration: 0.68s;
+}
+
+#particle-canvas.is-entering-fwd {
+  opacity: 0;
+  filter: blur(16px);
+  transform: scale(0.80);
+  transition: none;
+}
+
+#particle-canvas.is-leaving-back {
+  opacity: 0;
+  filter: blur(16px);
+  transform: scale(0.80);
+  transition-duration: 0.68s;
+}
+
+#particle-canvas.is-entering-back {
+  opacity: 0;
+  filter: blur(16px);
+  transform: scale(1.26);
+  transition: none;
+}
+
+body.mode-result #particle-canvas {
+  opacity: 0;
+}
+
+/* Subtle dark radial vignette behind centered question text */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 52% 44% at 50% 50%,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.34) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  transition: opacity 0.65s ease;
+}
+
+body.mode-result .scrim {
+  opacity: 0;
+}
+
+/* Top Bar */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+  background: transparent;
+  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease;
+}
+
+body.mode-result .topbar {
+  background: transparent;
+  border-bottom: none;
+  backdrop-filter: none;
+}
+
+.brand,
+.nav-action {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  padding: 8px 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.2s ease;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.nav-action {
+  color: var(--ink-dark-muted);
+  justify-content: flex-end;
+  min-width: 72px;
+}
+
+body.mode-result .nav-action {
+  color: var(--ink-light-muted);
+}
+
+.brand:hover,
+.nav-action:hover {
+  opacity: 0.72;
+}
+
+.nav-action:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.brand:focus-visible,
+.nav-action:focus-visible,
+.option-pill:focus-visible,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-outline:focus-visible,
+.text-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Progress Indicator */
+.progress-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.4s ease;
+}
+
+body.mode-result .progress-wrap {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.progress-label {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--ink-dark-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  width: 112px;
+  height: 1px;
+  background: rgba(250, 250, 250, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 14.28%;
+  background: #fafafa;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Quiz Stage (1 question per page, centered, with 3D perspective) */
+.quiz-stage {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 24px 64px;
+  perspective: 720px;
+  perspective-origin: center center;
+  transition: opacity 0.5s ease;
+}
+
+body.mode-result .quiz-stage {
+  display: none;
+}
+
+.question-block {
+  width: 100%;
+  max-width: 780px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+
+/* Sequenced 3D Depth + Blur Choreography:
+   Forward Enter: BG (0ms) -> Eyebrow & Question (170ms) -> Answer Pills (320ms + 45ms stagger)
+   Forward Exit:  Answer Pills (0ms) -> Question (60ms) -> BG (100ms)
+   Back flips the Z-axis direction so navigation feels spatial and reversible. */
+.step-eyebrow,
+.question-title {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 0.78s var(--ease-out), filter 0.82s var(--ease-out),
+    transform 0.88s var(--ease-out);
+  transition-delay: 0.26s;
+  will-change: opacity, filter, transform;
+}
+
+.question-block.is-entering-fwd .step-eyebrow,
+.question-block.is-entering-fwd .question-title {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translate3d(0, 0, -220px) scale(0.82);
+  transition: none;
+}
+
+.question-block.is-leaving-fwd .step-eyebrow,
+.question-block.is-leaving-fwd .question-title {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translate3d(0, 0, 200px) scale(1.2);
+  transition-duration: 0.46s;
+  transition-delay: 0.08s;
+}
+
+.question-block.is-entering-back .step-eyebrow,
+.question-block.is-entering-back .question-title {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translate3d(0, 0, 200px) scale(1.2);
+  transition: none;
+}
+
+.question-block.is-leaving-back .step-eyebrow,
+.question-block.is-leaving-back .question-title {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translate3d(0, 0, -220px) scale(0.82);
+  transition-duration: 0.46s;
+  transition-delay: 0.08s;
+}
+
+.step-eyebrow {
+  margin: 0 0 16px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dark-muted);
+}
+
+.question-title {
+  margin: 0 0 36px;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.4vw, 52px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--ink-dark);
+  max-width: 720px;
+}
+
+/* Answer Pill Buttons */
+.options-grid {
+  width: 100%;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.options-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 760px;
+}
+
+.option-pill {
+  appearance: none;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(6px);
+  color: var(--ink-dark);
+  font-family: inherit;
+  text-align: center;
+  padding: 16px 28px;
+  min-height: 56px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 0.7s var(--ease-out), filter 0.74s var(--ease-out),
+    transform 0.8s var(--ease-out), background-color 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+  transition-delay: calc(0.46s + var(--pill-i, 0) * 0.07s),
+    calc(0.46s + var(--pill-i, 0) * 0.07s),
+    calc(0.46s + var(--pill-i, 0) * 0.07s), 0s, 0s, 0s;
+  will-change: opacity, filter, transform;
+}
+
+.question-block.is-entering-fwd .option-pill {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translate3d(0, 0, -180px) scale(0.84);
+  transition: none;
+}
+
+.question-block.is-leaving-fwd .option-pill {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translate3d(0, 0, 160px) scale(1.16);
+  transition-duration: 0.4s, 0.4s, 0.44s, 0.18s, 0.18s, 0.18s;
+  transition-delay: 0s, 0s, 0s, 0s, 0s, 0s;
+}
+
+.question-block.is-entering-back .option-pill {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translate3d(0, 0, 160px) scale(1.16);
+  transition: none;
+}
+
+.question-block.is-leaving-back .option-pill {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translate3d(0, 0, -180px) scale(0.84);
+  transition-duration: 0.4s, 0.4s, 0.44s, 0.18s, 0.18s, 0.18s;
+  transition-delay: 0s, 0s, 0s, 0s, 0s, 0s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .option-pill:hover {
+    border-color: #fafafa;
+    background: rgba(250, 250, 250, 0.12);
+  }
+}
+
+.option-pill.is-selected {
+  background: #fafafa;
+  border-color: #fafafa;
+  color: #0a0a0a;
+}
+
+.option-label {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   RESULT STAGE — Single-Screen Edge-Floating Bottle Reveal
+   ========================================================= */
+
+.result-stage {
+  position: relative;
+  z-index: 10;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-light);
+  color: var(--ink-light);
+  animation: resultFadeIn 0.7s var(--ease-out) forwards;
+}
+
+.result-stage[hidden] {
+  display: none;
+}
+
+@keyframes resultFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.result-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 24px 32px;
+}
+
+.result-center {
+  position: relative;
+  z-index: 5;
+  max-width: 480px;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.result-kicker {
+  margin: 0 0 14px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+}
+
+.result-title {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: clamp(44px, 6vw, 72px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.result-tagline {
+  margin: 0 0 20px;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink-light);
+}
+
+.result-desc {
+  margin: 0 auto 28px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-light-muted);
+  max-width: 520px;
+}
+
+.note-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.note-pill {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
+  background: var(--card-light);
+  color: var(--ink-light);
+  font-size: 14px;
+}
+
+.result-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 28px;
+  height: 48px;
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-light);
+  color: #fafafa;
+  border: 1px solid var(--ink-light);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .result-cta:hover {
+    background: #18181b;
+  }
+}
+
+.result-cta:active,
+.nav-action:active,
+.option-pill:active {
+  transform: scale(0.97);
+}
+
+/* Edge-Floating Transparent Perfume Bottles */
+.float-bottles-row {
+  display: contents;
+}
+
+.float-bottle {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  width: clamp(140px, 16vw, 240px);
+  transition: transform 0.45s var(--ease-out);
+  outline: none;
+}
+
+.float-bottle img {
+  width: 100%;
+  height: auto;
+  max-height: 40vh;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* Exact 3-bottle editorial placement pushed cleanly outside center text */
+.float-bottle.slot-0 {
+  top: 5%;
+  left: -1.5vw;
+  transform: rotate(12deg);
+}
+
+.float-bottle.slot-1 {
+  bottom: -2%;
+  left: 2vw;
+  transform: rotate(-10deg);
+}
+
+.float-bottle.slot-2 {
+  top: 26%;
+  right: -1vw;
+  transform: rotate(-8deg);
+}
+
+/* Minimal hover label below bottle: perfume name & brand name only */
+.float-caption {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+  pointer-events: none;
+}
+
+.float-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink-light);
+}
+
+.float-brand {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .float-bottle.slot-0:hover {
+    transform: rotate(9deg) scale(1.04);
+    z-index: 8;
+  }
+
+  .float-bottle.slot-1:hover {
+    transform: rotate(-6deg) scale(1.04);
+    z-index: 8;
+  }
+
+  .float-bottle.slot-2:hover {
+    transform: rotate(-4deg) scale(1.04);
+    z-index: 8;
+  }
+
+  .float-bottle:hover .float-caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.float-bottle:focus-visible .float-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive mobile layout (keep everything visible on screen) */
+@media (max-width: 820px) {
+  .result-canvas {
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding: 80px 16px 24px;
+  }
+
+  .float-bottle {
+    position: static;
+    transform: none !important;
+    width: auto;
+  }
+
+  .float-bottles-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .float-bottle img {
+    max-height: 22vh;
+    width: auto;
+    max-width: 28vw;
+  }
+
+  .float-caption {
+    opacity: 1;
+    transform: none;
+  }
+
+  .float-name {
+    font-size: 13px;
+  }
+
+  .float-brand {
+    font-size: 10px;
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .perfume-grid,
+  .perfume-grid.grid-4,
+  .archetypes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .meta-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .options-grid.cols-3 {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .quiz-stage {
+    padding: 88px 16px 48px;
+  }
+
+  .options-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .option-pill {
+    min-height: 60px;
+    padding: 14px 20px;
+  }
+
+  .hint-text {
+    margin-top: 24px;
+  }
+
+  .result-stage {
+    padding: 104px 16px 64px;
+  }
+
+  .meta-cell {
+    padding: 20px 24px;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .perfume-grid,
+  .perfume-grid.grid-4,
+  .archetypes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+
+  .archetypes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .perfume-info {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #particle-canvas,
+  #particle-canvas.is-leaving-fwd,
+  #particle-canvas.is-entering-fwd,
+  #particle-canvas.is-leaving-back,
+  #particle-canvas.is-entering-back,
+  .step-eyebrow,
+  .question-title,
+  .option-pill,
+  .question-block.is-leaving-fwd .step-eyebrow,
+  .question-block.is-leaving-fwd .question-title,
+  .question-block.is-leaving-fwd .option-pill,
+  .question-block.is-entering-fwd .step-eyebrow,
+  .question-block.is-entering-fwd .question-title,
+  .question-block.is-entering-fwd .option-pill,
+  .question-block.is-leaving-back .step-eyebrow,
+  .question-block.is-leaving-back .question-title,
+  .question-block.is-leaving-back .option-pill,
+  .question-block.is-entering-back .step-eyebrow,
+  .question-block.is-entering-back .question-title,
+  .question-block.is-entering-back .option-pill {
+    filter: none !important;
+    transform: none !important;
+    transition: opacity 0.2s ease !important;
+    transition-delay: 0s !important;
+  }
+
+  .result-stage {
+    animation-name: resultFadeOnly !important;
+    animation-duration: 0.25s !important;
+  }
+}
+
+@keyframes resultFadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

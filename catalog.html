@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scent Bird — Fragrance Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/catalog.css?v=14" />
+    <link rel="stylesheet" href="/src/styles/transitions.css?v=3" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Header with centered Search & Filter bar -->
+    <header class="top">
+      <a class="header-brand" href="/index.html">Scent Bird</a>
+
+      <div class="search-shell" id="search-shell">
+        <div class="search-bar" id="search-bar">
+          <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M13.5 13.5L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <div class="selected-tags" id="selected-tags"></div>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="What are you looking for"
+            autocomplete="off"
+            aria-label="Search perfumes and filters"
+            aria-expanded="false"
+            aria-controls="search-dropdown"
+          />
+        </div>
+
+        <div class="search-dropdown" id="search-dropdown" hidden>
+          <div class="dd-group">
+            <p class="dd-label">Category</p>
+            <div class="dd-pills" id="dd-categories"></div>
+          </div>
+          <div class="dd-group">
+            <p class="dd-label">Family</p>
+            <div class="dd-pills" id="dd-families"></div>
+          </div>
+          <div class="dd-group">
+            <p class="dd-label">Key Notes</p>
+            <div class="dd-pills" id="dd-notes"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="/catalog.html">Library</a>
+        <a href="/quiz.html">Scent Test</a>
+      </nav>
+    </header>
+
+    <div class="search-backdrop" id="search-backdrop" hidden></div>
+
+    <!-- Centered Horizontal Transparent Bottle Shelf -->
+    <section class="shelf" id="shelf" aria-label="Perfume catalog shelf">
+      <div class="stage" id="stage"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <p>No matches.</p>
+        <button type="button" class="box lbl" id="empty-clear">Clear</button>
+      </div>
+    </section>
+
+    <!-- Active Perfume Caption (masked slide swap) -->
+    <div class="cap" aria-live="polite">
+      <span class="ln t" id="capT"></span>
+      <span class="ln s lbl" id="capS"></span>
+      <span class="ln y" id="capY"></span>
+    </div>
+
+    <button type="button" class="arrow l" id="prev" aria-label="Previous perfume">
+      <svg viewBox="0 0 18 10" aria-hidden="true">
+        <path d="M5 1L1 5l4 4M1 5h17" fill="none" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+    </button>
+    <button type="button" class="arrow r" id="next" aria-label="Next perfume">
+      <svg viewBox="0 0 18 10" aria-hidden="true">
+        <path d="M13 1l4 4-4 4M17 5H0" fill="none" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+    </button>
+
+    <!-- Editorial Detail Sheet -->
+    <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="Perfume details">
+      <button type="button" class="close-icon" id="close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="txtcol">
+        <span class="ln s lbl"><span id="dS"></span></span>
+        <h2><span class="ln"><span id="dT"></span></span></h2>
+        <span class="ln meta lbl"><span id="dM"></span></span>
+        <p class="syn"><span class="ln"><span id="dP"></span></span></p>
+
+        <div class="pyramid" id="dNotes"></div>
+
+        <span class="ln credit"><span id="dPerfumer"></span></span>
+        <span class="ln">
+          <span>
+            <a class="watch lbl" id="watch" href="#" target="_blank" rel="noopener noreferrer">
+              View on Brand Site ↗
+            </a>
+          </span>
+        </span>
+      </div>
+
+      <div class="poster" id="dPoster" aria-label="Perfume images">
+        <div class="poster-track" id="dGallery"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/catalog.js?v=14"></script>
+  </body>
+</html>

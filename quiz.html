@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scent Bird — Find Your Scent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/quiz.css?v=4" />
+    <link rel="stylesheet" href="/src/styles/transitions.css?v=3" />
+  </head>
+  <body class="mode-quiz">
+    <!-- Full-viewport halftone vapor particle canvas -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle radial vignette behind centered question for guaranteed legibility -->
+    <div id="scrim" class="scrim" aria-hidden="true"></div>
+
+    <!-- Top Navigation -->
+    <header class="topbar" id="topbar">
+      <a class="brand" id="brand-btn" href="/index.html" aria-label="Scent Bird Home">
+        Scent Bird
+      </a>
+
+      <div class="progress-wrap" id="progress-wrap" aria-live="polite">
+        <span class="progress-label" id="progress-label">01 / 07</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <button type="button" class="nav-action" id="nav-action-btn">
+        Back
+      </button>
+    </header>
+
+    <!-- Interactive Quiz Stage -->
+    <main id="quiz-stage" class="quiz-stage" aria-live="polite">
+      <div class="question-block" id="question-block">
+        <p class="step-eyebrow" id="step-eyebrow">Question 01</p>
+        <h1 class="question-title" id="question-title"></h1>
+        <div class="options-grid" id="options-grid" role="group"></div>
+      </div>
+    </main>
+
+    <!-- Warm Off-White Result Reveal -->
+    <section id="result-stage" class="result-stage" hidden aria-live="polite"></section>
+
+    <script type="module" src="/src/quiz.js?v=9"></script>
+  </body>
+</html>

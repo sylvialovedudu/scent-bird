@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Raw source assets (processed copies live in /public)
+perfume_images/
+product image /
+ingradient /
+quiz bg/
+Frame 1.png
+Y0998004_C099600455_E01_GHC.jpg
+product.png
+design-tokens.tokens.json
+public/perfumes/

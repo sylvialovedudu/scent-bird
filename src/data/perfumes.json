@@ -1,0 +1,2705 @@
+[
+  {
+    "id": 1,
+    "slug": "dior-sauvage",
+    "category": "male",
+    "brand": "Dior",
+    "name": "Sauvage",
+    "year": "2015",
+    "perfumer": "François Demachy",
+    "concentration": "EDT",
+    "scent_family": "Woody Aromatic",
+    "top_notes": [
+      "Calabrian Bergamot",
+      "Pepper"
+    ],
+    "heart_notes": [
+      "Sichuan Pepper",
+      "Lavender",
+      "Pink Pepper",
+      "Geranium"
+    ],
+    "base_notes": [
+      "Ambroxan",
+      "Vetiver",
+      "Cedar",
+      "Labdanum"
+    ],
+    "vibe": "Explosively fresh and magnetic — a radiant bergamot-and-ambroxan signature that owns both day and night.",
+    "price_range_usd": "$105-189",
+    "image": "/public/perfumes/dior-sauvage.webp",
+    "source_url": "https://www.dior.com/en_us/fragrance/mens-fragrance/sauvage",
+    "cutout": "/public/product-images/dior-sauvage.png",
+    "gallery": [
+      "/public/perfume-gallery/dior-sauvage-2.webp",
+      "/public/perfume-gallery/dior-sauvage-3.webp"
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "dior-fahrenheit",
+    "category": "male",
+    "brand": "Dior",
+    "name": "Fahrenheit",
+    "year": "1988",
+    "perfumer": "Jean-Louis Sieuzac",
+    "concentration": "EDT",
+    "scent_family": "Woody Floral Musk",
+    "top_notes": [
+      "Nutmeg Flower",
+      "Lavender",
+      "Cedar",
+      "Mandarin",
+      "Bergamot",
+      "Lemon"
+    ],
+    "heart_notes": [
+      "Violet Leaf",
+      "Nutmeg",
+      "Cedar",
+      "Sandalwood",
+      "Jasmine"
+    ],
+    "base_notes": [
+      "Leather",
+      "Vetiver",
+      "Musk",
+      "Amber",
+      "Patchouli",
+      "Tonka Bean"
+    ],
+    "vibe": "Warm leather, crisp violet leaf, and glowing woods — bold, distinctive, and unmistakably classic.",
+    "price_range_usd": "$115-210",
+    "image": null,
+    "source_url": "https://www.dior.com/en_us/fragrance/mens-fragrance/sauvage",
+    "cutout": "/public/product-images/dior-fahrenheit.png?v=2",
+    "gallery": [
+      "/public/perfume-gallery/dior-fahrenheit-2.jpg"
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "dior-dior-homme-intense",
+    "category": "male",
+    "brand": "Dior",
+    "name": "Dior Homme Intense",
+    "year": "2011",
+    "perfumer": "François Demachy",
+    "concentration": "EDP",
+    "scent_family": "Woody Floral Musk",
+    "top_notes": [
+      "Lavender"
+    ],
+    "heart_notes": [
+      "Iris",
+      "Ambrette",
+      "Pear"
+    ],
+    "base_notes": [
+      "Virginia Cedar",
+      "Vetiver"
+    ],
+    "vibe": "Powdery iris wrapped in warm cedar and soft lavender — tailored, smooth, and made for cool evenings.",
+    "price_range_usd": "$185-260",
+    "image": null,
+    "source_url": "https://www.fragrantica.com/perfume/Dior/Sauvage-Elixir-68415.html",
+    "cutout": "/public/product-images/dior-dior-homme-intense.png?v=2",
+    "gallery": [
+      "/public/perfume-gallery/dior-dior-homme-intense-2.webp"
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "dior-eau-sauvage",
+    "category": "male",
+    "brand": "Dior",
+    "name": "Eau Sauvage",
+    "year": "1966",
+    "perfumer": "Edmond Roudnitska",
+    "concentration": "EDT",
+    "scent_family": "Citrus Aromatic",
+    "top_notes": [
+      "Lemon",
+      "Bergamot",
+      "Basil",
+      "Rosemary",
+      "Petitgrain"
+    ],
+    "heart_notes": [
+      "Hedione",
+      "Jasmine",
+      "Lavender",
+      "Coriander",
+      "Patchouli"
+    ],
+    "base_notes": [
+      "Vetiver",
+      "Oakmoss",
+      "Musk",
+      "Amber"
+    ],
+    "vibe": "Bright lemon and crisp herbs over airy jasmine and vetiver — an effortless, sunlit classic since 1966.",
+    "price_range_usd": "$105-185",
+    "image": "/public/perfumes/dior-fahrenheit.jpg",
+    "source_url": "https://www.dior.com/en_us/fragrance/mens-fragrance",
+    "cutout": "/public/product-images/dior-eau-sauvage.png",
+    "gallery": [
+      "/public/perfume-gallery/dior-eau-sauvage-2.webp"
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "dior-homme-cologne",
+    "category": "male",
+    "brand": "Dior",
+    "name": "Dior Homme Cologne",
+    "year": "2013",
+    "perfumer": "François Demachy",
+    "concentration": "Cologne",
+    "scent_family": "Citrus Aromatic",
+    "top_notes": [
+      "Calabrian Bergamot"
+    ],
+    "heart_notes": [
+      "Grapefruit Blossom"
+    ],
+    "base_notes": [
+      "White Musk"
+    ],
+    "vibe": "Sparkling citrus and soft white musk — clean, minimal, and crisp as a freshly pressed white shirt.",
+    "price_range_usd": "$165-210",
+    "image": "/public/perfumes/dior-dior-homme-intense.jpeg",
+    "source_url": "https://www.dior.com/en_us/fragrance/mens-fragrance",
+    "cutout": "/public/product-images/dior-homme-cologne.png",
+    "gallery": [
+      "/public/perfume-gallery/dior-homme-cologne-2.jpeg"
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "chanel-bleu-de-chanel",
+    "category": "male",
+    "brand": "Chanel",
+    "name": "Bleu de Chanel",
+    "year": "2010",
+    "perfumer": "Jacques Polge",
+    "concentration": "EDT",
+    "scent_family": "Woody Aromatic",
+    "top_notes": [
+      "Grapefruit",
+      "Lemon",
+      "Mint",
+      "Pink Pepper"
+    ],
+    "heart_notes": [
+      "Ginger",
+      "Nutmeg",
+      "Jasmine",
+      "Iso E Super"
+    ],
+    "base_notes": [
+      "Incense",
+      "Amber",
+      "Cedar",
+      "Sandalwood",
+      "Patchouli",
+      "Labdanum"
+    ],
+    "vibe": "A crisp, versatile woody-aromatic blue — the clean, confident default of modern professionalism.",
+    "price_range_usd": "$110-172",
+    "image": "/public/perfumes/chanel-bleu-de-chanel.png",
+    "source_url": "https://www.chanel.com/us/fragrance/men/bleu-de-chanel/",
+    "cutout": "/public/product-images/chanel-bleu-de-chanel.png",
+    "gallery": [
+      "/public/perfume-gallery/chanel-bleu-de-chanel-2.jpg"
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "chanel-allure-homme-sport",
+    "category": "male",
+    "brand": "Chanel",
+    "name": "Allure Homme Sport",
+    "year": "2004",
+    "perfumer": "Jacques Polge",
+    "concentration": "EDT",
+    "scent_family": "Citrus Aromatic",
+    "top_notes": [
+      "Orange",
+      "Sea Notes",
+      "Blood Mandarin",
+      "Aldehydes"
+    ],
+    "heart_notes": [
+      "Pepper",
+      "Neroli",
+      "Cedar"
+    ],
+    "base_notes": [
+      "Vanilla",
+      "Tonka Bean",
+      "White Musk",
+      "Amber",
+      "Vetiver"
+    ],
+    "vibe": "Crisp citrus, sea air, and clean cedar — energetic, approachable, and easy to wear anywhere.",
+    "price_range_usd": "$122-159",
+    "image": null,
+    "source_url": "https://www.chanel.com/us/fragrance/men/bleu-de-chanel/",
+    "cutout": "/public/product-images/chanel-allure-homme-sport.png?v=2",
+    "gallery": [
+      "/public/perfume-gallery/chanel-allure-homme-sport-2.jpg",
+      "/public/perfume-gallery/chanel-allure-homme-sport-3.webp"
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "chanel-egoiste",
+    "category": "male",
+    "brand": "Chanel",
+    "name": "Égoïste",
+    "year": "1990",
+    "perfumer": "Jacques Polge",
+    "concentration": "EDT",
+    "scent_family": "Woody Spicy",
+    "top_notes": [
+      "Brazilian Rosewood",
+      "Coriander",
+      "Mahogany",
+      "Sicilian Mandarin"
+    ],
+    "heart_notes": [
+      "Cinnamon",
+      "Damask Rose",
+      "Carnation"
+    ],
+    "base_notes": [
+      "Sandalwood",
+      "Tobacco",
+      "Vanilla",
+      "Leather",
+      "Amber"
+    ],
+    "vibe": "Warm sandalwood, cinnamon, and spiced rose — rich, confident, and unforgettable in cool weather.",
+    "price_range_usd": "$135-175",
+    "image": null,
+    "source_url": "https://www.chanel.com/us/fragrance/men/bleu-de-chanel/",
+    "cutout": "/public/product-images/chanel-egoiste.png",
+    "gallery": [
+      "/public/perfume-gallery/chanel-egoiste-2.jpg"
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "chanel-pour-monsieur",
+    "category": "male",
+    "brand": "Chanel",
+    "name": "Pour Monsieur",
+    "year": "2016",
+    "perfumer": "Jacques Polge",
+    "concentration": "EDP",
+    "scent_family": "Citrus Aromatic",
+    "top_notes": [
+      "Lemon",
+      "Mandarin",
+      "Petitgrain",
+      "Neroli",
+      "Lavender"
+    ],
+    "heart_notes": [
+      "Cardamom",
+      "Nutmeg",
+      "Ginger",
+      "Coriander",
+      "Basil"
+    ],
+    "base_notes": [
+      "Oakmoss",
+      "Vetiver",
+      "Cedar",
+      "Opoponax",
+      "Vanilla"
+    ],
+    "vibe": "Fresh citrus softened by warm cardamom and clean woods — understated, polite, and timeless.",
+    "price_range_usd": "$99-165",
+    "image": "/public/perfumes/chanel-allure-homme-sport.jpg",
+    "source_url": "https://www.chanel.com/us/fragrance/men/allure-homme-sport/",
+    "cutout": "/public/product-images/chanel-pour-monsieur.png",
+    "gallery": [
+      "/public/perfume-gallery/chanel-pour-monsieur-2.webp"
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "chanel-antaeus-pour-homme",
+    "category": "male",
+    "brand": "Chanel",
+    "name": "Antaeus Pour Homme",
+    "year": "1981",
+    "perfumer": "Jacques Polge",
+    "concentration": "EDT",
+    "scent_family": "Woody Chypre",
+    "top_notes": [
+      "Clary Sage",
+      "Coriander",
+      "Bergamot",
+      "Lemon",
+      "Lime"
+    ],
+    "heart_notes": [
+      "Rose",
+      "Jasmine",
+      "Thyme",
+      "Basil"
+    ],
+    "base_notes": [
+      "Leather",
+      "Castoreum",
+      "Oakmoss",
+      "Patchouli",
+      "Labdanum"
+    ],
+    "vibe": "Deep leather, dark woods, and aromatic herbs — bold, structured, and full of vintage presence.",
+    "price_range_usd": "$110-150",
+    "image": "/public/perfumes/chanel-egoiste.jpg",
+    "source_url": "https://www.chanel.com/us/fragrance/men/egoiste/",
+    "cutout": "/public/product-images/chanel-antaeus-pour-homme.png",
+    "gallery": [
+      "/public/perfume-gallery/chanel-antaeus-pour-homme-2.jpg"
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "creed-aventus",
+    "category": "male",
+    "brand": "Creed",
+    "name": "Aventus",
+    "year": "2010",
+    "perfumer": "Olivier Creed & Erwin Creed",
+    "concentration": "EDP",
+    "scent_family": "Chypre Fruity",
+    "top_notes": [
+      "Pineapple",
+      "Bergamot",
+      "Black Currant",
+      "Apple"
+    ],
+    "heart_notes": [
+      "Birch",
+      "Patchouli",
+      "Moroccan Jasmine",
+      "Rose"
+    ],
+    "base_notes": [
+      "Musk",
+      "Oakmoss",
+      "Ambergris",
+      "Vanilla"
+    ],
+    "vibe": "Smoky pineapple and birch in the most benchmarked niche fragrance of the century — success, bottled.",
+    "price_range_usd": "$305-495",
+    "image": "/public/perfumes/creed-aventus.jpg",
+    "source_url": "https://creedboutique.com/products/aventus",
+    "cutout": "/public/product-images/creed-aventus.png",
+    "gallery": [
+      "/public/perfume-gallery/creed-aventus-2.jpg",
+      "/public/perfume-gallery/creed-aventus-3.jpg"
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "creed-green-irish-tweed",
+    "category": "male",
+    "brand": "Creed",
+    "name": "Green Irish Tweed",
+    "year": "1985",
+    "perfumer": "Olivier Creed & Pierre Bourdon",
+    "concentration": "EDP",
+    "scent_family": "Floral Green",
+    "top_notes": [
+      "Lemon Verbena",
+      "Iris"
+    ],
+    "heart_notes": [
+      "Violet Leaf"
+    ],
+    "base_notes": [
+      "Ambergris",
+      "Mysore Sandalwood"
+    ],
+    "vibe": "A windswept Irish meadow of verbena, violet leaf and sandalwood — timeless, green and immaculate.",
+    "price_range_usd": "$260-445",
+    "image": "/public/perfumes/creed-green-irish-tweed.jpeg",
+    "source_url": "https://creedboutique.com/products/green-irish-tweed",
+    "cutout": "/public/product-images/creed-green-irish-tweed.png",
+    "gallery": [
+      "/public/perfume-gallery/creed-green-irish-tweed-2.jpeg"
+    ]
+  },
+  {
+    "id": 13,
+    "slug": "creed-silver-mountain-water",
+    "category": "male",
+    "brand": "Creed",
+    "name": "Silver Mountain Water",
+    "year": "1995",
+    "perfumer": "Olivier Creed",
+    "concentration": "EDP",
+    "scent_family": "Citrus Aromatic",
+    "top_notes": [
+      "Bergamot",
+      "Mandarin Orange"
+    ],
+    "heart_notes": [
+      "Green Tea",
+      "Black Currant"
+    ],
+    "base_notes": [
+      "Musk",
+      "Petitgrain",
+      "Sandalwood",
+      "Galbanum"
+    ],
+    "vibe": "Alpine-fresh green tea and black currant over clean musk — crystalline and serene.",
+    "price_range_usd": "$260-445",
+    "image": "/public/perfumes/creed-silver-mountain-water.png",
+    "source_url": "https://creedboutique.com/products/silver-mountain-water",
+    "cutout": "/public/product-images/creed-silver-mountain-water.png",
+    "gallery": [
+      "/public/perfume-gallery/creed-silver-mountain-water-2.jpg",
+      "/public/perfume-gallery/creed-silver-mountain-water-3.webp"
+    ]
+  },
+  {
+    "id": 14,
+    "slug": "creed-himalaya",
+    "category": "male",
+    "brand": "Creed",
+    "name": "Himalaya",
+    "year": "2002",
+    "perfumer": "Olivier Creed",
+    "concentration": "EDP",
+    "scent_family": "Woody Aromatic",
+    "top_notes": [
+      "Bergamot",
+      "Grapefruit",
+      "Lemon",
+      "Cardamom"
+    ],
+    "heart_notes": [
+      "Sandalwood",
+      "Cedar",
+      "Pink Pepper"
+    ],
+    "base_notes": [
+      "Ambergris",
+      "Musk",
+      "Vetiver",
+      "Tonka Bean"
+    ],
+    "vibe": "Crisp citrus over sandalwood and ambergris, evoking peak-of-the-mountain clarity.",
+    "price_range_usd": "$260-445",
+    "image": "/public/perfumes/creed-himalaya.png",
+    "source_url": "https://creedboutique.com/products/himalaya",
+    "cutout": "/public/product-images/creed-himalaya.png",
+    "gallery": [
+      "/public/perfume-gallery/creed-himalaya-2.png"
+    ]
+  },
+  {
+    "id": 15,
+    "slug": "creed-millesime-imperial",
+    "category": "male",
+    "brand": "Creed",
+    "name": "Millesime Imperial",
+    "year": "1995",
+    "perfumer": "Olivier Creed",
+    "concentration": "EDP",
+    "scent_family": "Citrus Marine",
+    "top_notes": [
+      "Bergamot",
+      "Fruity Notes"
+    ],
+    "heart_notes": [
+      "Sea Notes",
+      "Lemon"
+    ],
+    "base_notes": [
+      "Musk",
+      "Ambergris",
+      "Cedar"
+    ],
+    "vibe": "A sun-splashed citrus-marine with regal musk — Riviera luxury in a golden bottle.",
+    "price_range_usd": "$260-445",
+    "image": "/public/perfumes/creed-millesime-imperial.webp",
+    "source_url": "https://creedboutique.com/products/millesime-imperial",
+    "cutout": "/public/product-images/creed-millesime-imperial.png",
+    "gallery": [
+      "/public/perfume-gallery/creed-millesime-imperial-2.webp",
+      "/public/perfume-gallery/creed-millesime-imperial-3.jpg"
+    ]
+  },
+  {
+    "id": 16,
+    "slug": "tom-ford-oud-wood",
+    "category": "male",
+    "brand": "Tom Ford",
+    "name": "Oud Wood",
+    "year": "2007",
+    "perfumer": "Richard Herpin",
+    "concentration": "EDP",
+    "scent_family": "Woody Amber (Oriental Woody)",
+    "top_notes": [
+      "Oud (Agarwood)",
+      "Rosewood",
+      "Cardamom"
+    ],
+    "heart_notes": [
+      "Sandalwood",
+      "Vetiver",
+      "Chinese Pepper"
+    ],
+    "base_notes": [
+      "Tonka Bean",
+      "Vanilla",
+      "Amber"
+    ],
+    "vibe": "A smooth, luxurious gateway oud — creamy woods and spice, seductively understated.",
+    "price_range_usd": "$290-435",
+    "image": "/public/perfumes/tom-ford-oud-wood.jpg",
+    "source_url": "https://www.tomford.com/oud-wood-eau-de-parfum",
+    "cutout": "/public/product-images/tom-ford-oud-wood.png",
+    "gallery": [
+      "/public/perfume-gallery/tom-ford-oud-wood-2.jpg",
+      "/public/perfume-gallery/tom-ford-oud-wood-3.jpg"
+    ]
+  },
+  {
+    "id": 17,
+    "slug": "tom-ford-tobacco-vanille",
+    "category": "male",
+    "brand": "Tom Ford",
+    "name": "Tobacco Vanille",
+    "year": "2007",
+    "perfumer": "Olivier Gillotin",
+    "concentration": "EDP",
+    "scent_family": "Amber Spicy (Oriental Spicy)",
+    "top_notes": [
+      "Tobacco Leaf",
+      "Spicy Notes"
+    ],
+    "heart_notes": [
+      "Vanilla",
+      "Cacao",
+      "Tonka Bean",
+      "Tobacco Blossom"
+    ],
+    "base_notes": [
+      "Dried Fruits",
+      "Woody Notes"
+    ],
+    "vibe": "Opulent tobacco-leaf gourmand with vanilla and cocoa — a leather armchair in a London private club.",
+    "price_range_usd": "$285-435",
+    "image": "/public/perfumes/tom-ford-tobacco-vanille.webp",
+    "source_url": "https://www.tomford.com/tobacco-vanille-eau-de-parfum",
+    "cutout": "/public/product-images/tom-ford-tobacco-vanille.png",
+    "gallery": [
+      "/public/perfume-gallery/tom-ford-tobacco-vanille-2.jpg",
+      "/public/perfume-gallery/tom-ford-tobacco-vanille-3.webp"
+    ]
+  },
+  {
+    "id": 18,
+    "slug": "tom-ford-grey-vetiver",
+    "category": "male",
+    "brand": "Tom Ford",
+    "name": "Grey Vetiver",
+    "year": "2009",
+    "perfumer": "Harry Fremont",
+    "concentration": "EDP",
+    "scent_family": "Woody Aromatic",
+    "top_notes": [
+      "Grapefruit",
+      "Orange Blossom",
+      "Sage"
+    ],
+    "heart_notes": [
+      "Nutmeg",
+      "Vetiver",
+      "Cedar"
+    ],
+    "base_notes": [
+      "Oakmoss",
+      "Amber",
+      "Woody Notes"
+    ],
+    "vibe": "A polished, mossy vetiver chypre — razor-sharp tailoring in fragrance form.",
+    "price_range_usd": "$135-190",
+    "image": "/public/perfumes/tom-ford-grey-vetiver.jpg",
+    "source_url": "https://www.tomford.com/grey-vetiver-eau-de-parfum",
+    "cutout": "/public/product-images/tom-ford-grey-vetiver.png",
+    "gallery": [
+      "/public/perfume-gallery/tom-ford-grey-vetiver-2.jpg",
+      "/public/perfume-gallery/tom-ford-grey-vetiver-3.jpg"
+    ]
+  },
+  {
+    "id": 19,
+    "slug": "tom-ford-ombre-leather",
+    "category": "male",
+    "brand": "Tom Ford",
+    "name": "Ombré Leather",
+    "year": "2018",
+    "perfumer": "Sonia Constant",
+    "concentration": "EDP",
+    "scent_family": "Leather",
+    "top_notes": [
+      "Cardamom"
+    ],
+    "heart_notes": [
+      "Leather",
+      "Jasmine Sambac"
+    ],
+    "base_notes": [
+      "Amber",
+      "Moss",
+      "Patchouli"
+    ],
+    "vibe": "Black leather wrapped in cardamom and jasmine — desert-road toughness made elegant.",
+    "price_range_usd": "$155-215",
+    "image": "/public/perfumes/tom-ford-ombre-leather.webp",
+    "source_url": "https://www.tomford.com/ombre-leather-eau-de-parfum",
+    "cutout": "/public/product-images/tom-ford-ombre-leather.png",
+    "gallery": [
+      "/public/perfume-gallery/tom-ford-ombre-leather-2.webp",
+      "/public/perfume-gallery/tom-ford-ombre-leather-3.jpg"
+    ]
+  },
+  {
+    "id": 20,
+    "slug": "tom-ford-noir",
+    "category": "male",
+    "brand": "Tom Ford",
+    "name": "Noir",
+    "year": "2012",
+    "perfumer": "Ilias Ermenidis",
+    "concentration": "EDP",
+    "scent_family": "Amber Spicy",
+    "top_notes": [
+      "Bergamot",
+      "Verbena",
+      "Caraway",
+      "Pink Pepper",
+      "Violet"
+    ],
+    "heart_notes": [
+      "Black Pepper",
+      "Nutmeg",
+      "Iris",
+      "Bulgarian Rose",
+      "Geranium"
+    ],
+    "base_notes": [
+      "Vetiver",
+      "Vanilla",
+      "Opoponax",
+      "Amber",
+      "Leather",
+      "Suede",
+      "Tonka Bean",
+      "Cedar",
+      "Patchouli"
+    ],
+    "vibe": "A smoky, spiced noir of iris, leather and suede — after-dark sophistication with an edge.",
+    "price_range_usd": "$135-185",
+    "image": "/public/perfumes/tom-ford-noir.webp",
+    "source_url": "https://www.tomford.com/noir-eau-de-parfum",
+    "cutout": "/public/product-images/tom-ford-noir.png",
+    "gallery": [
+      "/public/perfume-gallery/tom-ford-noir-2.webp"
+    ]
+  },
+  {
+    "id": 21,
+    "slug": "yves-saint-laurent-la-nuit-de-l-homme",
+    "category": "male",
+    "brand": "Yves Saint Laurent",
+    "name": "La Nuit de L'Homme",
+    "year": "2009",
+    "perfumer": "Anne Flipo, Pierre Wargnye & Dominique Ropion",
+    "concentration": "EDT",
+    "scent_family": "Woody Spicy",
+    "top_notes": [
+      "Cardamom"
+    ],
+    "heart_notes": [
+      "Lavender",
+      "Virginia Cedar",
+      "Bergamot"
+    ],
+    "base_notes": [
+      "Vetiver",
+      "Caraway"
+    ],
+    "vibe": "Seductive cardamom-and-lavender charm — the quintessential date-night fragrance.",
+    "price_range_usd": "$110-140",
+    "image": "/public/perfumes/yves-saint-laurent-la-nuit-de-l-homme.jpg",
+    "source_url": "https://www.yslbeauty.com/en-us/fragrance/mens-fragrance/",
+    "cutout": "/public/product-images/yves-saint-laurent-la-nuit-de-l-homme.png",
+    "gallery": [
+      "/public/perfume-gallery/yves-saint-laurent-la-nuit-de-l-homme-2.webp"
+    ]
+  },
+  {
+    "id": 22,
+    "slug": "yves-saint-laurent-l-homme",
+    "category": "male",
+    "brand": "Yves Saint Laurent",
+    "name": "L'Homme",
+    "year": "2006",
+    "perfumer": "Anne Flipo, Pierre Wargnye & Dominique Ropion",
+    "concentration": "EDT",
+    "scent_family": "Woody Aromatic",
+    "top_notes": [
+      "Ginger",
+      "Bergamot"
+    ],
+    "heart_notes": [
+      "Basil",
+      "Violet Leaf",
+      "Spices"
+    ],
+    "base_notes": [
+      "Vetiver",
+      "Cedar",
+      "Tonka Bean"
+    ],
+    "vibe": "A fresh, citric-ginger clean scent with violet-leaf elegance — easy office-to-evening charm.",
+    "price_range_usd": "$110-140",
+    "image": "/public/perfumes/yves-saint-laurent-l-homme.jpg",
+    "source_url": "https://www.yslbeauty.com/en-us/fragrance/mens-fragrance/",
+    "cutout": "/public/product-images/yves-saint-laurent-l-homme.png",
+    "gallery": [
+      "/public/perfume-gallery/yves-saint-laurent-l-homme-2.webp",
+      "/public/perfume-gallery/yves-saint-laurent-l-homme-3.jpg"
+    ]
+  },
+  {
+    "id": 23,
+    "slug": "yves-saint-laurent-y-eau-de-parfum",
+    "category": "male",
+    "brand": "Yves Saint Laurent",
+    "name": "Y Eau de Parfum",
+    "year": "2018",
+    "perfumer": "Dominique Ropion",
+    "concentration": "EDP",
+    "scent_family": "Woody Aromatic",
+    "top_notes": [
+      "Apple",
+      "Ginger",
+      "Bergamot"
+    ],
+    "heart_notes": [
+      "Sage",
+      "Juniper Berries",
+      "Geranium"
+    ],
+    "base_notes": [
+      "Tonka Bean",
+      "Cedar",
+      "Vetiver",
+      "Olibanum"
+    ],
+    "vibe": "Crisp apple and ginger clashing with sage and tonka — a modern, energetic signature for young success.",
+    "price_range_usd": "$125-155",
+    "image": "/public/perfumes/yves-saint-laurent-y-eau-de-parfum.jpg",
+    "source_url": "https://www.yslbeauty.com/en-us/fragrance/mens-fragrance/",
+    "cutout": "/public/product-images/yves-saint-laurent-y-eau-de-parfum.png",
+    "gallery": [
+      "/public/perfume-gallery/yves-saint-laurent-y-eau-de-parfum-2.webp",
+      "/public/perfume-gallery/yves-saint-laurent-y-eau-de-parfum-3.jpg"
+    ]
+  },
+  {
+    "id": 24,
+    "slug": "yves-saint-laurent-y-le-parfum",
+    "category": "male",
+    "brand": "Yves Saint Laurent",
+    "name": "Y Le Parfum",
+    "year": "2021",
+    "perfumer": "Dominique Ropion & Claire Liégent",
+    "concentration": "Parfum",
+    "scent_family": "Oriental Fougère",
+    "top_notes": [
+      "Apple",
+      "Aldehydes",
+      "Ginger",
+      "Grapefruit"
+    ],
+    "heart_notes": [
+      "Sage",
+      "Lavender",
+      "Geranium"
+    ],
+    "base_notes": [
+      "Tonka Bean",
+      "Cedar",
+      "Olibanum",
+      "Patchouli"
+    ],
+    "vibe": "The richest Y yet — aldehydic apple and sage over tonka and incense for elevated nights.",
+    "price_range_usd": "$135-165",
+    "image": null,
+    "source_url": "https://www.yslbeauty.com/en-us/fragrance/mens-fragrance/",
+    "cutout": "/public/product-images/yves-saint-laurent-y-le-parfum.png",
+    "gallery": [
+      "/public/perfume-gallery/yves-saint-laurent-y-le-parfum-2.webp"
+    ]
+  },
+  {
+    "id": 25,
+    "slug": "yves-saint-laurent-kouros",
+    "category": "male",
+    "brand": "Yves Saint Laurent",
+    "name": "Kouros",
+    "year": "1981",
+    "perfumer": "Pierre Bourdon",
+    "concentration": "EDT",
+    "scent_family": "Amber Fougère",
+    "top_notes": [
+      "Aldehydes",
+      "Coriander",
+      "Clary Sage",
+      "Artemisia",
+      "Bergamot"
+    ],
+    "heart_notes": [
+      "Patchouli",
+      "Carnation",
+      "Vetiver",
+      "Jasmine",
+      "Geranium",
+      "Orris Root",
+      "Cinnamon"
+    ],
+    "base_notes": [
+      "Incense",
+      "Ambergris",
+      "Oakmoss",
+      "Civet",
+      "Vanilla",
+      "Leather"
+    ],
+    "vibe": "The scandalous 'scent of gods' — barbershop lavender descending into animalic civet grandeur, pure 1981.",
+    "price_range_usd": "$105-130",
+    "image": "/public/perfumes/yves-saint-laurent-kouros.jpg",
+    "source_url": "https://www.yslbeauty.com/en-us/fragrance/mens-fragrance/",
+    "cutout": "/public/product-images/yves-saint-laurent-kouros.png",
+    "gallery": [
+      "/public/perfume-gallery/yves-saint-laurent-kouros-2.jpg"
+    ]
+  },
+  {
+    "id": 26,
+    "slug": "chanel-n5",
+    "category": "female",
+    "brand": "Chanel",
+    "name": "N°5",
+    "year": "1921",
+    "perfumer": "Ernest Beaux",
+    "concentration": "EDP",
+    "scent_family": "Floral Aldehyde",
+    "top_notes": [
+      "Aldehydes",
+      "Ylang-Ylang",
+      "Neroli",
+      "Bergamot",
+      "Lemon"
+    ],
+    "heart_notes": [
+      "May Rose",
+      "Jasmine",
+      "Lily-of-the-Valley",
+      "Iris"
+    ],
+    "base_notes": [
+      "Sandalwood",
+      "Vetiver",
+      "Vanilla",
+      "Amber",
+      "White Musk"
+    ],
+    "vibe": "Timeless and elegant, an abstract bouquet of flowers wrapped in shimmering aldehydes — the most famous perfume in the world.",
+    "price_range_usd": "$120-172",
+    "image": "/public/perfumes/chanel-n5.jpg",
+    "source_url": "https://www.chanel.com/us/fragrance/n5/",
+    "cutout": "/public/product-images/chanel-n5.png",
+    "gallery": [
+      "/public/perfume-gallery/chanel-n5-2.jpg",
+      "/public/perfume-gallery/chanel-n5-3.jpg"
+    ]
+  },
+  {
+    "id": 27,
+    "slug": "chanel-coco-mademoiselle",
+    "category": "female",
+    "brand": "Chanel",
+    "name": "Coco Mademoiselle",
+    "year": "2001",
+    "perfumer": "Jacques Polge",
+    "concentration": "EDP",
+    "scent_family": "Chypre Floral",
+    "top_notes": [
+      "Orange",
+      "Mandarin",
+      "Bergamot"
+    ],
+    "heart_notes": [
+      "Rose",
+      "Jasmine",
+      "Litchi"
+    ],
+    "base_notes": [
+      "Patchouli",
+      "Vetiver",
+      "Vanilla",
+      "White Musk"
+    ],
+    "vibe": "A sparkling, bold ambery chypre with a strong yet surprisingly fresh character — the daring young Coco in a bottle.",
+    "price_range_usd": "$120-175",
+    "image": "/public/perfumes/chanel-coco-mademoiselle.webp",
+    "source_url": "https://www.chanel.com/us/fragrance/",
+    "cutout": "/public/product-images/chanel-coco-mademoiselle.png",
+    "gallery": [
+      "/public/perfume-gallery/chanel-coco-mademoiselle-2.webp",
+      "/public/perfume-gallery/chanel-coco-mademoiselle-3.jpg"
+    ]
+  },
+  {
+    "id": 28,
+    "slug": "chanel-chance-eau-tendre",
+    "category": "female",
+    "brand": "Chanel",
+    "name": "Chance Eau Tendre",
+    "year": "2010",
+    "perfumer": "Jacques Polge",
+    "concentration": "EDP",
+    "scent_family": "Fruity Floral",
+    "top_notes": [
+      "Grapefruit",
+      "Quince"
+    ],
+    "heart_notes": [
+      "Jasmine",
+      "Hyacinth"
+    ],
+    "base_notes": [
+      "White Musk",
+      "Cedar",
+      "Amber"
+    ],
+    "vibe": "Tender and luminous, a soft pink swirl of grapefruit, quince and white flowers — tenderness as a form of luck.",
+    "price_range_usd": "$100-155",
+    "image": "/public/perfumes/chanel-chance-eau-tendre.jpg",
+    "source_url": "https://www.chanel.com/us/fragrance/chance/",
+    "cutout": "/public/product-images/chanel-chance-eau-tendre.png",
+    "gallery": [
+      "/public/perfume-gallery/chanel-chance-eau-tendre-2.jpg",
+      "/public/perfume-gallery/chanel-chance-eau-tendre-3.jpg"
+    ]
+  },
+  {
+    "id": 29,
+    "slug": "chanel-gabrielle",
+    "category": "female",
+    "brand": "Chanel",
+    "name": "Gabrielle",
+    "year": "2017",
+    "perfumer": "Olivier Polge",
+    "concentration": "EDP",
+    "scent_family": "Floral",
+    "top_notes": [
+      "Grapefruit",
+      "Mandarin",
+      "Blackcurrant",
+      "Pear"
+    ],
+    "heart_notes": [
+      "Jasmine",
+      "Ylang-Ylang",
+      "Orange Blossom",
+      "Tuberose"
+    ],
+    "base_notes": [
+      "Sandalwood",
+      "White Musk"
+    ],
+    "vibe": "Solar and free-spirited, an imaginary bouquet of four white flowers radiating light — a tribute to the liberated Coco.",
+    "price_range_usd": "$110-165",
+    "image": "/public/perfumes/chanel-gabrielle.jpg",
+    "source_url": "https://www.chanel.com/us/fragrance/",
+    "cutout": "/public/product-images/chanel-gabrielle.png",
+    "gallery": [
+      "/public/perfume-gallery/chanel-gabrielle-2.avif",
+      "/public/perfume-gallery/chanel-gabrielle-3.jpg"
+    ]
+  },
+  {
+    "id": 30,
+    "slug": "chanel-coco",
+    "category": "female",
+    "brand": "Chanel",
+    "name": "Coco",
+    "year": "1984",
+    "perfumer": "Jacques Polge",
+    "concentration": "EDP",
+    "scent_family": "Amber Floral",
+    "top_notes": [
+      "Mandarin",
+      "Coriander",
+      "Bergamot",
+      "Frangipani"
+    ],
+    "heart_notes": [
+      "Rose",
+      "Jasmine",
+      "Carnation",
+      "Clove",
+      "Mimosa"
+    ],
+    "base_notes": [
+      "Patchouli",
+      "Tonka Bean",
+      "Benzoin",
+      "Vanilla",
+      "Opoponax",
+      "Sandalwood"
+    ],
+    "vibe": "Warm baroque oriental, opulent jasmine and rose smoldering over amber — for the woman who owns the evening.",
+    "price_range_usd": "$110-170",
+    "image": "/public/perfumes/chanel-coco.webp",
+    "source_url": "https://www.chanel.com/us/fragrance/",
+    "cutout": "/public/product-images/chanel-coco.png",
+    "gallery": [
+      "/public/perfume-gallery/chanel-coco-2.webp"
+    ]
+  },
+  {
+    "id": 31,
+    "slug": "dior-miss-dior",
+    "category": "female",
+    "brand": "Dior",
+    "name": "Miss Dior",
+    "year": "1947",
+    "perfumer": "Jean Carles & Paul Vacher (original); Francis Kurkdjian (current)",
+    "concentration": "EDP",
+    "scent_family": "Floral (Amber Floral accords)",
+    "top_notes": [
+      "Iris",
+      "Peony",
+      "Lily-of-the-Valley"
+    ],
+    "heart_notes": [
+      "Grasse Rose",
+      "Apricot",
+      "Orange Blossom"
+    ],
+    "base_notes": [
+      "Vanilla",
+      "Tonka Bean",
+      "Benzoin",
+      "Musk",
+      "Sandalwood"
+    ],
+    "vibe": "A couture bouquet of Grasse roses with a velvety vanilla trail — Dior's first fragrance, named after his beloved sister.",
+    "price_range_usd": "$105-175",
+    "image": "/public/perfumes/dior-miss-dior.jpg",
+    "source_url": "https://www.dior.com/en_us/beauty/products/Y099634",
+    "cutout": "/public/product-images/dior-miss-dior.png",
+    "gallery": [
+      "/public/perfume-gallery/dior-miss-dior-2.jpg"
+    ]
+  },
+  {
+    "id": 32,
+    "slug": "dior-j-adore",
+    "category": "female",
+    "brand": "Dior",
+    "name": "J'adore",
+    "year": "1999",
+    "perfumer": "Calice Becker",
+    "concentration": "EDP",
+    "scent_family": "Floral",
+    "top_notes": [
+      "Pear",
+      "Melon",
+      "Magnolia",
+      "Mandarin",
+      "Bergamot"
+    ],
+    "heart_notes": [
+      "Jasmine Sambac",
+      "Damascus Rose",
+      "Ylang-Ylang",
+      "Tuberose"
+    ],
+    "base_notes": [
+      "Musk",
+      "Vanilla",
+      "Cedar",
+      "Blackberry"
+    ],
+    "vibe": "A golden, solar bouquet of the world's most beautiful flowers — pure modern glamour in an amphora of gold.",
+    "price_range_usd": "$115-185",
+    "image": "/public/perfumes/dior-j-adore.jpg",
+    "source_url": "https://www.dior.com/en_us/beauty/products/j%E2%80%99adore-eau-de-parfum-Y0998031.html",
+    "cutout": "/public/product-images/dior-j-adore.png",
+    "gallery": [
+      "/public/perfume-gallery/dior-j-adore-2.jpg",
+      "/public/perfume-gallery/dior-j-adore-3.webp"
+    ]
+  },
+  {
+    "id": 33,
+    "slug": "dior-poison",
+    "category": "female",
+    "brand": "Dior",
+    "name": "Poison",
+    "year": "1985",
+    "perfumer": "Édouard Fléchier",
+    "concentration": "EDP",
+    "scent_family": "Amber Floral",
+    "top_notes": [
+      "Coriander",
+      "Wild Berries",
+      "Anise",
+      "Orange Blossom",
+      "Palisander Rosewood"
+    ],
+    "heart_notes": [
+      "Tuberose",
+      "Opoponax",
+      "Cinnamon",
+      "Carnation",
+      "Jasmine",
+      "Rose"
+    ],
+    "base_notes": [
+      "Amber",
+      "Vanilla",
+      "Musk",
+      "Benzoin",
+      "Oakmoss",
+      "Labdanum"
+    ],
+    "vibe": "Dark, opulent and hypnotic, an overflowing field of tuberose and spiced flowers — the perfume that kills its rivals.",
+    "price_range_usd": "$100-160",
+    "image": "/public/perfumes/dior-poison.webp",
+    "source_url": "https://www.fragrantica.com/perfume/Dior/Poison-737.html",
+    "cutout": "/public/product-images/dior-poison.png",
+    "gallery": []
+  },
+  {
+    "id": 34,
+    "slug": "dior-hypnotic-poison",
+    "category": "female",
+    "brand": "Dior",
+    "name": "Hypnotic Poison",
+    "year": "1998",
+    "perfumer": "Annick Ménardo",
+    "concentration": "EDT",
+    "scent_family": "Amber Vanilla",
+    "top_notes": [
+      "Apricot",
+      "Plum",
+      "Coconut",
+      "Mandarin",
+      "Bergamot"
+    ],
+    "heart_notes": [
+      "Jasmine Sambac",
+      "Caraway",
+      "Tuberose",
+      "Lily-of-the-Valley",
+      "Rose",
+      "Almond"
+    ],
+    "base_notes": [
+      "Vanilla",
+      "Bitter Almond",
+      "Sandalwood",
+      "Musk"
+    ],
+    "vibe": "The scent of forbidden love — creamy bitter almond and vanilla with a mischievous anise sparkle.",
+    "price_range_usd": "$95-150",
+    "image": "/public/perfumes/dior-hypnotic-poison.webp",
+    "source_url": "https://www.fragrantica.com/perfume/Christian-Dior/Hypnotic-Poison-1105.html",
+    "cutout": "/public/product-images/dior-hypnotic-poison.png",
+    "gallery": [
+      "/public/perfume-gallery/dior-hypnotic-poison-2.jpg",
+      "/public/perfume-gallery/dior-hypnotic-poison-3.webp"
+    ]
+  },
+  {
+    "id": 35,
+    "slug": "dior-dior-addict",
+    "category": "female",
+    "brand": "Dior",
+    "name": "Dior Addict",
+    "year": "2002",
+    "perfumer": "Thierry Wasser (2002); François Demachy (2014 version)",
+    "concentration": "EDP",
+    "scent_family": "Amber",
+    "top_notes": [
+      "Mandarin Leaf",
+      "Tunisian Orange Blossom"
+    ],
+    "heart_notes": [
+      "Jasmine Sambac"
+    ],
+    "base_notes": [
+      "Bourbon Vanilla",
+      "Sandalwood",
+      "Tonka Bean"
+    ],
+    "vibe": "An electric night in Paris, languid white flowers wrapped in larger-than-life bourbon vanilla.",
+    "price_range_usd": "$110-165",
+    "image": "/public/perfumes/dior-dior-addict.webp",
+    "source_url": "https://www.dior.com/en_us",
+    "cutout": "/public/product-images/dior-dior-addict.png",
+    "gallery": [
+      "/public/perfume-gallery/dior-dior-addict-2.jpeg"
+    ]
+  },
+  {
+    "id": 36,
+    "slug": "guerlain-shalimar",
+    "category": "female",
+    "brand": "Guerlain",
+    "name": "Shalimar",
+    "year": "1925",
+    "perfumer": "Jacques Guerlain",
+    "concentration": "EDP",
+    "scent_family": "Amber (Oriental)",
+    "top_notes": [
+      "Bergamot",
+      "Lemon",
+      "Mandarin",
+      "Cedar"
+    ],
+    "heart_notes": [
+      "Iris",
+      "Jasmine",
+      "Rose",
+      "Patchouli",
+      "Vetiver"
+    ],
+    "base_notes": [
+      "Vanilla",
+      "Opoponax",
+      "Tonka Bean",
+      "Incense",
+      "Benzoin",
+      "Leather"
+    ],
+    "vibe": "The queen of orientals — smoky bergamot and powdery iris melting into legendary vanilla, inspired by the love story of the Taj Mahal.",
+    "price_range_usd": "$100-155",
+    "image": "/public/perfumes/guerlain-shalimar.png",
+    "source_url": "https://www.guerlain.com/en-us",
+    "cutout": "/public/product-images/guerlain-shalimar.png",
+    "gallery": [
+      "/public/perfume-gallery/guerlain-shalimar-2.png",
+      "/public/perfume-gallery/guerlain-shalimar-3.png"
+    ]
+  },
+  {
+    "id": 37,
+    "slug": "guerlain-l-heure-bleue",
+    "category": "female",
+    "brand": "Guerlain",
+    "name": "L'Heure Bleue",
+    "year": "1912",
+    "perfumer": "Jacques Guerlain",
+    "concentration": "EDP",
+    "scent_family": "Amber Floral",
+    "top_notes": [
+      "Anise",
+      "Bergamot"
+    ],
+    "heart_notes": [
+      "Carnation",
+      "Tuberose",
+      "Neroli",
+      "Rose"
+    ],
+    "base_notes": [
+      "Iris",
+      "Violet",
+      "Heliotrope",
+      "Benzoin",
+      "Tonka Bean",
+      "Vanilla"
+    ],
+    "vibe": "Twilight melancholy in Paris, 1912 — powdery violet, iris and heliotrope dust at the melancholy blue hour.",
+    "price_range_usd": "$110-165",
+    "image": "/public/perfumes/guerlain-l-heure-bleue.png",
+    "source_url": "https://www.guerlain.com/en-us",
+    "cutout": "/public/product-images/guerlain-l-heure-bleue.png",
+    "gallery": [
+      "/public/perfume-gallery/guerlain-l-heure-bleue-2.png",
+      "/public/perfume-gallery/guerlain-l-heure-bleue-3.png"
+    ]
+  },
+  {
+    "id": 38,
+    "slug": "guerlain-mitsouko",
+    "category": "female",
+    "brand": "Guerlain",
+    "name": "Mitsouko",
+    "year": "1919",
+    "perfumer": "Jacques Guerlain",
+    "concentration": "EDP",
+    "scent_family": "Chypre Fruity",
+    "top_notes": [
+      "Bergamot",
+      "Mandarin"
+    ],
+    "heart_notes": [
+      "Peach",
+      "Rose Centifolia",
+      "Jasmine",
+      "Iris",
+      "Clove"
+    ],
+    "base_notes": [
+      "Oakmoss",
+      "Vetiver",
+      "Patchouli",
+      "Spices",
+      "Amber"
+    ],
+    "vibe": "Golden autumn in a bottle — ripe peach over mysterious mossy woods, the benchmark fruity chypre of perfumery.",
+    "price_range_usd": "$110-165",
+    "image": "/public/perfumes/guerlain-mitsouko.jpg",
+    "source_url": "https://www.guerlain.com/en-us",
+    "cutout": "/public/product-images/guerlain-mitsouko.png",
+    "gallery": [
+      "/public/perfume-gallery/guerlain-mitsouko-2.avif"
+    ]
+  },
+  {
+    "id": 39,
+    "slug": "guerlain-mon-guerlain",
+    "category": "female",
+    "brand": "Guerlain",
+    "name": "Mon Guerlain",
+    "year": "2017",
+    "perfumer": "Thierry Wasser & Delphine Jelk",
+    "concentration": "EDP",
+    "scent_family": "Amber Floral",
+    "top_notes": [
+      "Lavender",
+      "Bergamot",
+      "Mandarin"
+    ],
+    "heart_notes": [
+      "Jasmine Sambac",
+      "Iris",
+      "Rose"
+    ],
+    "base_notes": [
+      "Sandalwood",
+      "Tahitian Vanilla",
+      "Tonka Bean",
+      "Coumarin"
+    ],
+    "vibe": "A modern Guerlinade — luminous jasmine sambac and Carla lavender cradled in creamy sandalwood and Tahitian vanilla.",
+    "price_range_usd": "$110-180",
+    "image": "/public/perfumes/guerlain-mon-guerlain.jpeg",
+    "source_url": "https://www.guerlain.com/en-us",
+    "cutout": "/public/product-images/guerlain-mon-guerlain.png?v=3",
+    "gallery": [
+      "/public/perfume-gallery/guerlain-mon-guerlain-2.avif",
+      "/public/perfume-gallery/guerlain-mon-guerlain-3.jpg"
+    ]
+  },
+  {
+    "id": 40,
+    "slug": "guerlain-la-petite-robe-noire",
+    "category": "female",
+    "brand": "Guerlain",
+    "name": "La Petite Robe Noire",
+    "year": "2012",
+    "perfumer": "Thierry Wasser",
+    "concentration": "EDP",
+    "scent_family": "Floral Fruity Gourmand",
+    "top_notes": [
+      "Black Cherry",
+      "Almond",
+      "Red Berries",
+      "Bergamot"
+    ],
+    "heart_notes": [
+      "Rose",
+      "Licorice",
+      "Black Tea"
+    ],
+    "base_notes": [
+      "Patchouli",
+      "Vanilla",
+      "Tonka Bean",
+      "Iris"
+    ],
+    "vibe": "Parisian chic with a wink — juicy black cherry and rose in the little black dress of perfumes.",
+    "price_range_usd": "$95-145",
+    "image": "/public/perfumes/guerlain-la-petite-robe-noire.jpg",
+    "source_url": "https://www.guerlain.com/en-us",
+    "cutout": "/public/product-images/guerlain-la-petite-robe-noire.png",
+    "gallery": [
+      "/public/perfume-gallery/guerlain-la-petite-robe-noire-2.avif",
+      "/public/perfume-gallery/guerlain-la-petite-robe-noire-3.jpg"
+    ]
+  },
+  {
+    "id": 41,
+    "slug": "yves-saint-laurent-opium",
+    "category": "female",
+    "brand": "Yves Saint Laurent",
+    "name": "Opium",
+    "year": "1977",
+    "perfumer": "Jean Amic & Jean-Louis Sieuzac",
+    "concentration": "EDP",
+    "scent_family": "Amber Spicy",
+    "top_notes": [
+      "Coriander",
+      "Cloves",
+      "Mandarin",
+      "Bergamot",
+      "Lemon"
+    ],
+    "heart_notes": [
+      "Carnation",
+      "Cinnamon",
+      "Jasmine",
+      "Lily-of-the-Valley",
+      "Myrrh",
+      "Rose"
+    ],
+    "base_notes": [
+      "Labdanum",
+      "Benzoin",
+      "Opoponax",
+      "Vanilla",
+      "Sandalwood",
+      "Patchouli",
+      "Incense"
+    ],
+    "vibe": "Scandalously opulent spice and resin, the oriental that caused a sensation in 1977 and changed perfumery forever.",
+    "price_range_usd": "$90-140",
+    "image": "/public/perfumes/yves-saint-laurent-opium.jpg",
+    "source_url": "https://www.yslbeauty.com",
+    "cutout": "/public/product-images/yves-saint-laurent-opium.png",
+    "gallery": [
+      "/public/perfume-gallery/yves-saint-laurent-opium-2.jpg"
+    ]
+  },
+  {
+    "id": 42,
+    "slug": "yves-saint-laurent-paris",
+    "category": "female",
+    "brand": "Yves Saint Laurent",
+    "name": "Paris",
+    "year": "1983",
+    "perfumer": "Sophia Grojsman",
+    "concentration": "EDP",
+    "scent_family": "Floral",
+    "top_notes": [
+      "Mimosa",
+      "Orange Blossom",
+      "Bergamot",
+      "Violet Leaf"
+    ],
+    "heart_notes": [
+      "Rose",
+      "Violet",
+      "Jasmine",
+      "Ylang-Ylang",
+      "Tuberose",
+      "Lily-of-the-Valley"
+    ],
+    "base_notes": [
+      "Amber",
+      "Musk",
+      "Oakmoss",
+      "Iris",
+      "Sandalwood"
+    ],
+    "vibe": "A monumental rose in full bloom — Sophia Grojsman's luminous love letter to the city of light.",
+    "price_range_usd": "$80-135",
+    "image": "/public/perfumes/yves-saint-laurent-paris.webp",
+    "source_url": "https://www.yslbeauty.com",
+    "cutout": "/public/product-images/yves-saint-laurent-paris.png",
+    "gallery": [
+      "/public/perfume-gallery/yves-saint-laurent-paris-2.webp",
+      "/public/perfume-gallery/yves-saint-laurent-paris-3.jpg"
+    ]
+  },
+  {
+    "id": 43,
+    "slug": "yves-saint-laurent-black-opium",
+    "category": "female",
+    "brand": "Yves Saint Laurent",
+    "name": "Black Opium",
+    "year": "2014",
+    "perfumer": "Nathalie Lorson, Marie Salamagne, Olivier Cresp & Honorine Blanc",
+    "concentration": "EDP",
+    "scent_family": "Amber Vanilla",
+    "top_notes": [
+      "Pear",
+      "Pink Pepper",
+      "Orange Blossom"
+    ],
+    "heart_notes": [
+      "Coffee",
+      "Jasmine"
+    ],
+    "base_notes": [
+      "Vanilla",
+      "Patchouli",
+      "Cedar"
+    ],
+    "vibe": "Rock'n'roll vanilla — a shot of black coffee over sweet white flowers, adrenaline for the city that never sleeps.",
+    "price_range_usd": "$100-165",
+    "image": "/public/perfumes/yves-saint-laurent-black-opium.jpg",
+    "source_url": "https://www.yslbeauty.com",
+    "cutout": "/public/product-images/yves-saint-laurent-black-opium.png",
+    "gallery": [
+      "/public/perfume-gallery/yves-saint-laurent-black-opium-2.jpg",
+      "/public/perfume-gallery/yves-saint-laurent-black-opium-3.jpg"
+    ]
+  },
+  {
+    "id": 44,
+    "slug": "yves-saint-laurent-mon-paris",
+    "category": "female",
+    "brand": "Yves Saint Laurent",
+    "name": "Mon Paris",
+    "year": "2016",
+    "perfumer": "Olivier Cresp, Harry Fremont & Dora Baghriche",
+    "concentration": "EDP",
+    "scent_family": "Chypre Fruity",
+    "top_notes": [
+      "Strawberry",
+      "Raspberry",
+      "Pear",
+      "Bergamot",
+      "Calone"
+    ],
+    "heart_notes": [
+      "Peony",
+      "Orange Blossom",
+      "Jasmine Sambac",
+      "Datura"
+    ],
+    "base_notes": [
+      "Patchouli",
+      "Ambroxan",
+      "White Musk",
+      "Cashmeran"
+    ],
+    "vibe": "Mad Parisian love — dizzying red fruits and datura flowers falling into a patchouli kiss.",
+    "price_range_usd": "$95-150",
+    "image": "/public/perfumes/yves-saint-laurent-mon-paris.jpg",
+    "source_url": "https://www.yslbeauty.com",
+    "cutout": "/public/product-images/yves-saint-laurent-mon-paris.png",
+    "gallery": [
+      "/public/perfume-gallery/yves-saint-laurent-mon-paris-2.jpg"
+    ]
+  },
+  {
+    "id": 45,
+    "slug": "yves-saint-laurent-libre",
+    "category": "female",
+    "brand": "Yves Saint Laurent",
+    "name": "Libre",
+    "year": "2019",
+    "perfumer": "Anne Flipo & Carlos Benaim",
+    "concentration": "EDP",
+    "scent_family": "Amber Fougère",
+    "top_notes": [
+      "Mandarin",
+      "Lavender",
+      "Blackcurrant",
+      "Petitgrain"
+    ],
+    "heart_notes": [
+      "Lavender",
+      "Orange Blossom",
+      "Jasmine"
+    ],
+    "base_notes": [
+      "Vanilla",
+      "Musk",
+      "Cedar",
+      "Ambergris"
+    ],
+    "vibe": "Freedom is claimed, not given — burning French lavender entwined with Moroccan orange blossom, the first fougère for women.",
+    "price_range_usd": "$110-165",
+    "image": "/public/perfumes/yves-saint-laurent-libre.jpg",
+    "source_url": "https://www.yslbeauty.com",
+    "cutout": "/public/product-images/yves-saint-laurent-libre.png",
+    "gallery": [
+      "/public/perfume-gallery/yves-saint-laurent-libre-2.jpg"
+    ]
+  },
+  {
+    "id": 46,
+    "slug": "carolina-herrera-good-girl",
+    "category": "female",
+    "brand": "Carolina Herrera",
+    "name": "Good Girl",
+    "year": "2016",
+    "perfumer": "Louise Turner",
+    "concentration": "EDP",
+    "scent_family": "Amber Floral",
+    "top_notes": [
+      "Almond",
+      "Coffee",
+      "Bergamot",
+      "Lemon"
+    ],
+    "heart_notes": [
+      "Tuberose",
+      "Jasmine Sambac",
+      "Orange Blossom",
+      "Orris"
+    ],
+    "base_notes": [
+      "Tonka Bean",
+      "Cacao",
+      "Vanilla",
+      "Praline",
+      "Cashmere Wood",
+      "Musk"
+    ],
+    "vibe": "It's so good to be bad — stiletto-heel glamour of almond, jasmine and roasted tonka in the iconic glass pump bottle.",
+    "price_range_usd": "$100-160",
+    "image": "/public/perfumes/carolina-herrera-good-girl.webp",
+    "source_url": "https://www.carolinaherrera.com",
+    "cutout": "/public/product-images/carolina-herrera-good-girl.png",
+    "gallery": [
+      "/public/perfume-gallery/carolina-herrera-good-girl-2.webp"
+    ]
+  },
+  {
+    "id": 47,
+    "slug": "carolina-herrera-good-girl-supreme",
+    "category": "female",
+    "brand": "Carolina Herrera",
+    "name": "Good Girl Suprême",
+    "year": "2020",
+    "perfumer": "Louise Turner",
+    "concentration": "EDP",
+    "scent_family": "Amber Floral",
+    "top_notes": [
+      "Forest Fruits",
+      "Egyptian Jasmine"
+    ],
+    "heart_notes": [
+      "Tuberose",
+      "Tonka Bean"
+    ],
+    "base_notes": [
+      "Vetiver",
+      "Vanilla",
+      "Musk"
+    ],
+    "vibe": "Supreme seduction — juicy forest fruits poured over the iconic Good Girl vanilla heart, daring and velvet-smooth.",
+    "price_range_usd": "$110-165",
+    "image": "/public/perfumes/carolina-herrera-good-girl-supreme.jpg",
+    "source_url": "https://www.carolinaherrera.com",
+    "cutout": "/public/product-images/carolina-herrera-good-girl-supreme.png",
+    "gallery": [
+      "/public/perfume-gallery/carolina-herrera-good-girl-supreme-2.jpg",
+      "/public/perfume-gallery/carolina-herrera-good-girl-supreme-3.avif"
+    ]
+  },
+  {
+    "id": 48,
+    "slug": "carolina-herrera-ch",
+    "category": "female",
+    "brand": "Carolina Herrera",
+    "name": "CH",
+    "year": "2007",
+    "perfumer": "Olivier Cresp & Rosendo Mateu",
+    "concentration": "EDP",
+    "scent_family": "Amber Floral",
+    "top_notes": [
+      "Tropical Fruit",
+      "Bergamot",
+      "Grapefruit",
+      "Amalfi Lemon",
+      "Water Notes"
+    ],
+    "heart_notes": [
+      "Praline",
+      "Cinnamon",
+      "African Orange Flower",
+      "Jasmine Sambac",
+      "Bulgarian Rose"
+    ],
+    "base_notes": [
+      "Amber",
+      "Cashmeran",
+      "Patchouli",
+      "Sandalwood",
+      "Virginia Cedar",
+      "Musk"
+    ],
+    "vibe": "Sweet, sunny and effortlessly chic — praline and orange blossom in the iconic red-and-white houndstooth flask.",
+    "price_range_usd": "$70-120",
+    "image": "/public/perfumes/carolina-herrera-ch.webp",
+    "source_url": "https://www.fragrantica.com/perfume/CH-1734",
+    "cutout": "/public/product-images/carolina-herrera-ch.png",
+    "gallery": [
+      "/public/perfume-gallery/carolina-herrera-ch-2.webp"
+    ]
+  },
+  {
+    "id": 49,
+    "slug": "carolina-herrera-212",
+    "category": "female",
+    "brand": "Carolina Herrera",
+    "name": "212",
+    "year": "1997",
+    "perfumer": "Alberto Morillas",
+    "concentration": "EDT",
+    "scent_family": "Floral Woody Musk",
+    "top_notes": [
+      "Orange Blossom",
+      "Cactus Flower",
+      "Bergamot",
+      "Mandarin"
+    ],
+    "heart_notes": [
+      "Gardenia",
+      "Lily",
+      "Freesia",
+      "Camellia"
+    ],
+    "base_notes": [
+      "Musk",
+      "Sandalwood"
+    ],
+    "vibe": "Manhattan in a bottle — luminous white florals and clean musk with the electric energy of New York.",
+    "price_range_usd": "$75-125",
+    "image": "/public/perfumes/carolina-herrera-212.webp",
+    "source_url": "https://www.carolinaherrera.com",
+    "cutout": "/public/product-images/carolina-herrera-212.png",
+    "gallery": [
+      "/public/perfume-gallery/carolina-herrera-212-2.webp",
+      "/public/perfume-gallery/carolina-herrera-212-3.avif"
+    ]
+  },
+  {
+    "id": 50,
+    "slug": "carolina-herrera-212-sexy",
+    "category": "female",
+    "brand": "Carolina Herrera",
+    "name": "212 Sexy",
+    "year": "2005",
+    "perfumer": "Alberto Morillas & Rosendo Mateu",
+    "concentration": "EDP",
+    "scent_family": "Amber Floral",
+    "top_notes": [
+      "Mandarin",
+      "Pink Pepper",
+      "Bergamot"
+    ],
+    "heart_notes": [
+      "Gardenia",
+      "Cotton Candy",
+      "Jasmine"
+    ],
+    "base_notes": [
+      "Vanilla",
+      "Sandalwood",
+      "Caramel",
+      "Musk",
+      "Violet",
+      "Patchouli"
+    ],
+    "vibe": "A midnight rendezvous — sparkling mandarin melting into creamy cotton candy and warm sandalwood.",
+    "price_range_usd": "$70-120",
+    "image": "/public/perfumes/carolina-herrera-212-sexy.webp",
+    "source_url": "https://www.carolinaherrera.com",
+    "cutout": "/public/product-images/carolina-herrera-212-sexy.png",
+    "gallery": [
+      "/public/perfume-gallery/carolina-herrera-212-sexy-2.webp",
+      "/public/perfume-gallery/carolina-herrera-212-sexy-3.webp"
+    ]
+  },
+  {
+    "id": 51,
+    "slug": "le-labo-santal-33",
+    "category": "unisex",
+    "brand": "Le Labo",
+    "name": "Santal 33",
+    "year": "2011",
+    "perfumer": "Frank Voelkl",
+    "concentration": "EDP",
+    "scent_family": "Woody Leather",
+    "top_notes": [
+      "Cardamom",
+      "Iris"
+    ],
+    "heart_notes": [
+      "Violet",
+      "Papyrus",
+      "Ambrox"
+    ],
+    "base_notes": [
+      "Sandalwood",
+      "Virginia Cedar",
+      "Leather",
+      "Amber"
+    ],
+    "vibe": "Smoky sandalwood and leather with a musky floral twist - the unofficial scent of downtown New York.",
+    "price_range_usd": "$220-348",
+    "image": "/public/perfumes/le-labo-santal-33.webp",
+    "source_url": "https://www.fragrantica.com/perfume/Le-Labo/Santal-33-12201.html",
+    "cutout": "/public/product-images/le-labo-santal-33.png",
+    "gallery": [
+      "/public/perfume-gallery/le-labo-santal-33-2.webp",
+      "/public/perfume-gallery/le-labo-santal-33-3.webp"
+    ]
+  },
+  {
+    "id": 52,
+    "slug": "le-labo-another-13",
+    "category": "unisex",
+    "brand": "Le Labo",
+    "name": "Another 13",
+    "year": "2010",
+    "perfumer": "Nathalie Lorson",
+    "concentration": "EDP",
+    "scent_family": "Amber Woody Musk",
+    "top_notes": [
+      "Pear",
+      "Citruses",
+      "Apple"
+    ],
+    "heart_notes": [
+      "Ambrette",
+      "Jasmine",
+      "Moss"
+    ],
+    "base_notes": [
+      "Ambroxan",
+      "Heliotrope",
+      "Iso E Super",
+      "Cetalox",
+      "Musk"
+    ],
+    "vibe": "Skin-like amber musk built around Ambroxan - minimalist, magnetic and quietly addictive.",
+    "price_range_usd": "$220-348",
+    "image": "/public/perfumes/le-labo-another-13.jpg",
+    "source_url": "https://www.lelabofragrances.com/another-13.html",
+    "cutout": "/public/product-images/le-labo-another-13.png",
+    "gallery": [
+      "/public/perfume-gallery/le-labo-another-13-2.jpg",
+      "/public/perfume-gallery/le-labo-another-13-3.jpg"
+    ]
+  },
+  {
+    "id": 53,
+    "slug": "le-labo-rose-31",
+    "category": "unisex",
+    "brand": "Le Labo",
+    "name": "Rose 31",
+    "year": "2006",
+    "perfumer": "Frank Voelkl",
+    "concentration": "EDP",
+    "scent_family": "Woody Spicy Rose",
+    "top_notes": [
+      "Rose",
+      "Cumin"
+    ],
+    "heart_notes": [
+      "Rose",
+      "Vetiver",
+      "Cedar"
+    ],
+    "base_notes": [
+      "Musk",
+      "Guaiac Wood",
+      "Oud",
+      "Olibanum",
+      "Labdanum"
+    ],
+    "vibe": "A dry, spicy, woody rose - the most masculine-leaning rose in modern niche perfumery.",
+    "price_range_usd": "$220-348",
+    "image": "/public/perfumes/le-labo-rose-31.webp",
+    "source_url": "https://www.fragrantica.com/perfume/Le-Labo/Rose-31-3678.html",
+    "cutout": "/public/product-images/le-labo-rose-31.png",
+    "gallery": [
+      "/public/perfume-gallery/le-labo-rose-31-2.webp",
+      "/public/perfume-gallery/le-labo-rose-31-3.webp"
+    ]
+  },
+  {
+    "id": 54,
+    "slug": "le-labo-the-noir-29",
+    "category": "unisex",
+    "brand": "Le Labo",
+    "name": "Thé Noir 29",
+    "year": "2015",
+    "perfumer": "Frank Voelkl",
+    "concentration": "EDP",
+    "scent_family": "Woody Aromatic (Black Tea)",
+    "top_notes": [
+      "Fig",
+      "Bay Leaf",
+      "Bergamot"
+    ],
+    "heart_notes": [
+      "Cedar",
+      "Vetiver",
+      "Musk"
+    ],
+    "base_notes": [
+      "Black Tea",
+      "Tobacco",
+      "Hay"
+    ],
+    "vibe": "Bitter-sweet black tea over hay and tobacco - deep, mysterious and cozy.",
+    "price_range_usd": "$220-348",
+    "image": "/public/perfumes/le-labo-the-noir-29.webp",
+    "source_url": "https://www.fragrantica.com/perfume/Le-Labo/The-Noir-29-31872.html",
+    "cutout": "/public/product-images/le-labo-the-noir-29.png",
+    "gallery": [
+      "/public/perfume-gallery/le-labo-the-noir-29-2.webp"
+    ]
+  },
+  {
+    "id": 55,
+    "slug": "le-labo-baie-19",
+    "category": "unisex",
+    "brand": "Le Labo",
+    "name": "Baie 19",
+    "year": "2019",
+    "perfumer": "Daphné Bugey",
+    "concentration": "EDP",
+    "scent_family": "Green Woody (Petrichor)",
+    "top_notes": [
+      "Juniper Berries",
+      "Green Leaves",
+      "Pink Pepper"
+    ],
+    "heart_notes": [
+      "Patchouli",
+      "Ozonic Notes",
+      "Birch Wood"
+    ],
+    "base_notes": [
+      "Vetiver",
+      "Musk",
+      "Amber"
+    ],
+    "vibe": "The smell of rain soaking dry juniper woods after a long drought - cool, green and mineral.",
+    "price_range_usd": "$220-348",
+    "image": "/public/perfumes/le-labo-baie-19.jpg",
+    "source_url": "https://www.lelabofragrances.com/baie-19.html",
+    "cutout": "/public/product-images/le-labo-baie-19.png",
+    "gallery": [
+      "/public/perfume-gallery/le-labo-baie-19-2.jpg"
+    ]
+  },
+  {
+    "id": 56,
+    "slug": "byredo-gypsy-water",
+    "category": "unisex",
+    "brand": "Byredo",
+    "name": "Gypsy Water",
+    "year": "2008",
+    "perfumer": "Jérôme Epinette",
+    "concentration": "EDP",
+    "scent_family": "Woody Aromatic",
+    "top_notes": [
+      "Bergamot",
+      "Lemon",
+      "Pepper",
+      "Juniper Berries"
+    ],
+    "heart_notes": [
+      "Incense",
+      "Pine Needles",
+      "Orris"
+    ],
+    "base_notes": [
+      "Vanilla",
+      "Sandalwood",
+      "Amber"
+    ],
+    "vibe": "Campfires and pine forests by night - a bohemian woody-vanilla daydream.",
+    "price_range_usd": "$205-330",
+    "image": "/public/perfumes/byredo-gypsy-water.webp",
+    "source_url": "https://www.byredo.com/us_en/gypsy-water-eau-de-parfum.html",
+    "cutout": "/public/product-images/byredo-gypsy-water.png",
+    "gallery": [
+      "/public/perfume-gallery/byredo-gypsy-water-2.webp",
+      "/public/perfume-gallery/byredo-gypsy-water-3.webp"
+    ]
+  },
+  {
+    "id": 57,
+    "slug": "byredo-mojave-ghost",
+    "category": "unisex",
+    "brand": "Byredo",
+    "name": "Mojave Ghost",
+    "year": "2014",
+    "perfumer": "Marie Salamagne",
+    "concentration": "EDP",
+    "scent_family": "Woody Floral Musk",
+    "top_notes": [
+      "Ambrette",
+      "Sapodilla"
+    ],
+    "heart_notes": [
+      "Magnolia",
+      "Violet",
+      "Sandalwood"
+    ],
+    "base_notes": [
+      "Chantilly Musk",
+      "Cedar",
+      "Amber"
+    ],
+    "vibe": "An ethereal desert bloom - airy magnolia and creamy musk like heat shimmer over the Mojave.",
+    "price_range_usd": "$205-330",
+    "image": "/public/perfumes/byredo-mojave-ghost.webp",
+    "source_url": "https://www.byredo.com/us_en/mojave-ghost-eau-de-parfum.html",
+    "cutout": "/public/product-images/byredo-mojave-ghost.png",
+    "gallery": [
+      "/public/perfume-gallery/byredo-mojave-ghost-2.webp",
+      "/public/perfume-gallery/byredo-mojave-ghost-3.jpg"
+    ]
+  },
+  {
+    "id": 58,
+    "slug": "byredo-bal-d-afrique",
+    "category": "unisex",
+    "brand": "Byredo",
+    "name": "Bal d'Afrique",
+    "year": "2009",
+    "perfumer": "Jérôme Epinette",
+    "concentration": "EDP",
+    "scent_family": "Woody Floral (Vetiver)",
+    "top_notes": [
+      "Bergamot",
+      "African Marigold",
+      "Buchu"
+    ],
+    "heart_notes": [
+      "Violet",
+      "Cyclamen",
+      "Jasmine"
+    ],
+    "base_notes": [
+      "Vetiver",
+      "Cedar",
+      "Black Amber",
+      "Musk"
+    ],
+    "vibe": "A 1920s Paris ballroom with an African beat - sunlit vetiver, marigold and violet.",
+    "price_range_usd": "$205-330",
+    "image": "/public/perfumes/byredo-bal-d-afrique.webp",
+    "source_url": "https://www.byredo.com/us_en/bal-dafrique-eau-de-parfum.html",
+    "cutout": "/public/product-images/byredo-bal-d-afrique.png",
+    "gallery": [
+      "/public/perfume-gallery/byredo-bal-d-afrique-2.webp",
+      "/public/perfume-gallery/byredo-bal-d-afrique-3.webp"
+    ]
+  },
+  {
+    "id": 59,
+    "slug": "byredo-blanche",
+    "category": "unisex",
+    "brand": "Byredo",
+    "name": "Blanche",
+    "year": "2009",
+    "perfumer": "Jérôme Epinette",
+    "concentration": "EDP",
+    "scent_family": "Floral Aldehyde Musk",
+    "top_notes": [
+      "Aldehydes",
+      "Rose",
+      "Pink Pepper"
+    ],
+    "heart_notes": [
+      "Peony",
+      "Violet",
+      "Orange Blossom"
+    ],
+    "base_notes": [
+      "White Musk",
+      "Sandalwood",
+      "Woodsy Notes"
+    ],
+    "vibe": "Fresh white linen on warm skin - innocence rendered in aldehydes and soft musk.",
+    "price_range_usd": "$205-330",
+    "image": "/public/perfumes/byredo-blanche.webp",
+    "source_url": "https://www.fragrantica.com/perfume/Byredo/Blanche-6686.html",
+    "cutout": "/public/product-images/byredo-blanche.png",
+    "gallery": [
+      "/public/perfume-gallery/byredo-blanche-2.webp",
+      "/public/perfume-gallery/byredo-blanche-3.jpg"
+    ]
+  },
+  {
+    "id": 60,
+    "slug": "byredo-black-saffron",
+    "category": "unisex",
+    "brand": "Byredo",
+    "name": "Black Saffron",
+    "year": "2012",
+    "perfumer": "Jérôme Epinette",
+    "concentration": "EDP",
+    "scent_family": "Spicy Leather",
+    "top_notes": [
+      "Saffron",
+      "Juniper Berries",
+      "Pomelo"
+    ],
+    "heart_notes": [
+      "Black Violet",
+      "Leather Accord",
+      "Cristal Rose"
+    ],
+    "base_notes": [
+      "Blond Woods",
+      "Raspberry",
+      "Vetiver"
+    ],
+    "vibe": "Dark saffron and leather warmed by raspberry - velvet-dark Slavic nights.",
+    "price_range_usd": "$205-330",
+    "image": "/public/perfumes/byredo-black-saffron.webp",
+    "source_url": "https://www.byredo.com/us_en/black-saffron-eau-de-parfum.html",
+    "cutout": "/public/product-images/byredo-black-saffron.png",
+    "gallery": [
+      "/public/perfume-gallery/byredo-black-saffron-2.webp",
+      "/public/perfume-gallery/byredo-black-saffron-3.jpg"
+    ]
+  },
+  {
+    "id": 61,
+    "slug": "diptyque-philosykos",
+    "category": "unisex",
+    "brand": "Diptyque",
+    "name": "Philosykos",
+    "year": "1996",
+    "perfumer": "Olivia Giacobetti",
+    "concentration": "EDT",
+    "scent_family": "Green Woody (Fig)",
+    "top_notes": [
+      "Fig Leaf",
+      "Fig"
+    ],
+    "heart_notes": [
+      "Green Notes",
+      "Coconut"
+    ],
+    "base_notes": [
+      "Fig Tree Wood",
+      "White Cedar",
+      "Woody Notes"
+    ],
+    "vibe": "The whole fig tree - leaf, milky sap, fruit and wood - under a Greek summer sun.",
+    "price_range_usd": "$145-195",
+    "image": "/public/perfumes/diptyque-philosykos.png",
+    "source_url": "https://us.diptyqueparis.com/en-us/philosykos-eau-de-toilette.html",
+    "cutout": "/public/product-images/diptyque-philosykos.png",
+    "gallery": [
+      "/public/perfume-gallery/diptyque-philosykos-2.webp",
+      "/public/perfume-gallery/diptyque-philosykos-3.webp"
+    ]
+  },
+  {
+    "id": 62,
+    "slug": "diptyque-tam-dao",
+    "category": "unisex",
+    "brand": "Diptyque",
+    "name": "Tam Dao",
+    "year": "2003",
+    "perfumer": "Daniel Molière",
+    "concentration": "EDT",
+    "scent_family": "Woody (Sandalwood)",
+    "top_notes": [
+      "Italian Cypress",
+      "Myrtle",
+      "Rose"
+    ],
+    "heart_notes": [
+      "Sandalwood",
+      "Cedar"
+    ],
+    "base_notes": [
+      "Brazilian Rosewood",
+      "Spices",
+      "Amber",
+      "White Musk"
+    ],
+    "vibe": "Creamy, meditative sandalwood like a temple in the Vietnamese highlands.",
+    "price_range_usd": "$145-195",
+    "image": "/public/perfumes/diptyque-tam-dao.webp",
+    "source_url": "https://us.diptyqueparis.com/en-us/tam-dao-eau-de-toilette.html",
+    "cutout": "/public/product-images/diptyque-tam-dao.png",
+    "gallery": [
+      "/public/perfume-gallery/diptyque-tam-dao-2.webp"
+    ]
+  },
+  {
+    "id": 63,
+    "slug": "diptyque-do-son",
+    "category": "unisex",
+    "brand": "Diptyque",
+    "name": "Do Son",
+    "year": "2005",
+    "perfumer": "Fabrice Pellegrin",
+    "concentration": "EDT",
+    "scent_family": "White Floral (Tuberose)",
+    "top_notes": [
+      "Orange Blossom",
+      "Orange Leaf",
+      "Pink Pepper"
+    ],
+    "heart_notes": [
+      "Tuberose",
+      "Jasmine",
+      "Rose"
+    ],
+    "base_notes": [
+      "Musk",
+      "Angelica"
+    ],
+    "vibe": "Sea-breezed tuberoses by a Vietnamese lagoon - luminous, creamy and light-hearted.",
+    "price_range_usd": "$145-195",
+    "image": "/public/perfumes/diptyque-do-son.webp",
+    "source_url": "https://us.diptyqueparis.com/en-us/do-son-eau-de-toilette.html",
+    "cutout": "/public/product-images/diptyque-do-son.png",
+    "gallery": [
+      "/public/perfume-gallery/diptyque-do-son-2.webp",
+      "/public/perfume-gallery/diptyque-do-son-3.jpg"
+    ]
+  },
+  {
+    "id": 64,
+    "slug": "diptyque-l-ombre-dans-l-eau",
+    "category": "unisex",
+    "brand": "Diptyque",
+    "name": "L'Ombre dans l'Eau",
+    "year": "1983",
+    "perfumer": "",
+    "concentration": "EDT",
+    "scent_family": "Green Floral (Rose & Blackcurrant)",
+    "top_notes": [
+      "Blackcurrant Leaf",
+      "Bergamot",
+      "Mandarin Orange"
+    ],
+    "heart_notes": [
+      "Rose",
+      "Blackcurrant Bud"
+    ],
+    "base_notes": [
+      "Musk",
+      "Ambergris"
+    ],
+    "vibe": "A rose garden leaning over a river - tart blackcurrant leaves against damask rose.",
+    "price_range_usd": "$145-195",
+    "image": "/public/perfumes/diptyque-l-ombre-dans-l-eau.png",
+    "source_url": "https://us.diptyqueparis.com/en-us/l-ombre-dans-l-eau-eau-de-toilette.html",
+    "cutout": "/public/product-images/diptyque-l-ombre-dans-l-eau.png",
+    "gallery": [
+      "/public/perfume-gallery/diptyque-l-ombre-dans-l-eau-2.jpg"
+    ]
+  },
+  {
+    "id": 65,
+    "slug": "diptyque-eau-duelle",
+    "category": "unisex",
+    "brand": "Diptyque",
+    "name": "Eau Duelle",
+    "year": "2010",
+    "perfumer": "Fabrice Pellegrin",
+    "concentration": "EDT",
+    "scent_family": "Amber Spicy (Vanilla & Frankincense)",
+    "top_notes": [
+      "Juniper Berries",
+      "Pink Pepper",
+      "Cardamom",
+      "Elemi"
+    ],
+    "heart_notes": [
+      "Frankincense",
+      "Black Tea",
+      "Cypress"
+    ],
+    "base_notes": [
+      "Bourbon Vanilla",
+      "Ambergris",
+      "Vetiver",
+      "Musk"
+    ],
+    "vibe": "Vanilla caught between light and shadow - incense smoke and cool spice in a duel.",
+    "price_range_usd": "$145-195",
+    "image": "/public/perfumes/diptyque-eau-duelle.webp",
+    "source_url": "https://us.diptyqueparis.com/en-us/eau-duelle-eau-de-toilette.html",
+    "cutout": "/public/product-images/diptyque-eau-duelle.png",
+    "gallery": [
+      "/public/perfume-gallery/diptyque-eau-duelle-2.webp"
+    ]
+  },
+  {
+    "id": 66,
+    "slug": "maison-margiela-replica-jazz-club",
+    "category": "unisex",
+    "brand": "Maison Margiela Replica",
+    "name": "Jazz Club",
+    "year": "2013",
+    "perfumer": "Aliénor Massenet, Olivier Cresp & Marie Salamagne",
+    "concentration": "EDT",
+    "scent_family": "Amber Tobacco (Boozy)",
+    "top_notes": [
+      "Pink Pepper",
+      "Neroli",
+      "Lemon"
+    ],
+    "heart_notes": [
+      "Rum",
+      "Java Vetiver",
+      "Clary Sage"
+    ],
+    "base_notes": [
+      "Tobacco Leaf",
+      "Vanilla Bean",
+      "Styrax"
+    ],
+    "vibe": "A whiskey-lit Brooklyn jazz bar - rum, cigar smoke and polished wood.",
+    "price_range_usd": "$89-170",
+    "image": "/public/perfumes/maison-margiela-replica-jazz-club.webp",
+    "source_url": "https://www.maisonmargiela-fragrances.us/fragrances",
+    "cutout": "/public/product-images/maison-margiela-replica-jazz-club.png",
+    "gallery": [
+      "/public/perfume-gallery/maison-margiela-replica-jazz-club-2.webp",
+      "/public/perfume-gallery/maison-margiela-replica-jazz-club-3.webp"
+    ]
+  },
+  {
+    "id": 67,
+    "slug": "maison-margiela-replica-by-the-fireplace",
+    "category": "unisex",
+    "brand": "Maison Margiela Replica",
+    "name": "By the Fireplace",
+    "year": "2015",
+    "perfumer": "Marie Salamagne",
+    "concentration": "EDT",
+    "scent_family": "Woody Gourmand (Smoky Chestnut)",
+    "top_notes": [
+      "Cloves",
+      "Pink Pepper",
+      "Orange Blossom"
+    ],
+    "heart_notes": [
+      "Roasted Chestnut",
+      "Guaiac Wood",
+      "Juniper"
+    ],
+    "base_notes": [
+      "Vanilla",
+      "Peru Balsam",
+      "Cashmeran"
+    ],
+    "vibe": "Roasted chestnuts by a crackling fire - smoke, sweetness and winter wool.",
+    "price_range_usd": "$89-170",
+    "image": "/public/perfumes/maison-margiela-replica-by-the-fireplace.webp",
+    "source_url": "https://www.maisonmargiela-fragrances.us/fragrances",
+    "cutout": "/public/product-images/maison-margiela-replica-by-the-fireplace.png",
+    "gallery": [
+      "/public/perfume-gallery/maison-margiela-replica-by-the-fireplace-2.jpg",
+      "/public/perfume-gallery/maison-margiela-replica-by-the-fireplace-3.webp"
+    ]
+  },
+  {
+    "id": 68,
+    "slug": "maison-margiela-replica-beach-walk",
+    "category": "unisex",
+    "brand": "Maison Margiela Replica",
+    "name": "Beach Walk",
+    "year": "2012",
+    "perfumer": "Jacques Cavallier Belletrud & Marie Salamagne",
+    "concentration": "EDT",
+    "scent_family": "Solar Floral (Coconut)",
+    "top_notes": [
+      "Bergamot",
+      "Lemon",
+      "Pink Pepper"
+    ],
+    "heart_notes": [
+      "Ylang-Ylang",
+      "Coconut Milk",
+      "Heliotrope"
+    ],
+    "base_notes": [
+      "Musk",
+      "Benzoin",
+      "Cedar"
+    ],
+    "vibe": "Sunscreen-warmed skin on a boardwalk - coconut cream and warm sea air.",
+    "price_range_usd": "$89-170",
+    "image": "/public/perfumes/maison-margiela-replica-beach-walk.jpg",
+    "source_url": "https://www.maisonmargiela-fragrances.us/fragrances",
+    "cutout": "/public/product-images/maison-margiela-replica-beach-walk.png",
+    "gallery": [
+      "/public/perfume-gallery/maison-margiela-replica-beach-walk-2.jpg",
+      "/public/perfume-gallery/maison-margiela-replica-beach-walk-3.webp"
+    ]
+  },
+  {
+    "id": 69,
+    "slug": "maison-margiela-replica-lazy-sunday-morning",
+    "category": "unisex",
+    "brand": "Maison Margiela Replica",
+    "name": "Lazy Sunday Morning",
+    "year": "2013",
+    "perfumer": "Louise Turner",
+    "concentration": "EDT",
+    "scent_family": "Musky Floral (Clean)",
+    "top_notes": [
+      "Aldehydes",
+      "Lily of the Valley",
+      "Pear"
+    ],
+    "heart_notes": [
+      "Iris",
+      "Rose",
+      "Orange Blossom"
+    ],
+    "base_notes": [
+      "White Musk",
+      "Ambrette",
+      "Patchouli"
+    ],
+    "vibe": "Fresh linen and slow mornings in bed - powdery iris on clean skin.",
+    "price_range_usd": "$89-170",
+    "image": "/public/perfumes/maison-margiela-replica-lazy-sunday-morning.jpg",
+    "source_url": "https://www.maisonmargiela-fragrances.us/fragrances",
+    "cutout": "/public/product-images/maison-margiela-replica-lazy-sunday-morning.png",
+    "gallery": [
+      "/public/perfume-gallery/maison-margiela-replica-lazy-sunday-morning-2.webp",
+      "/public/perfume-gallery/maison-margiela-replica-lazy-sunday-morning-3.jpg"
+    ]
+  },
+  {
+    "id": 70,
+    "slug": "maison-margiela-replica-bubble-bath",
+    "category": "unisex",
+    "brand": "Maison Margiela Replica",
+    "name": "Bubble Bath",
+    "year": "2020",
+    "perfumer": "",
+    "concentration": "EDT",
+    "scent_family": "Clean Musky (Soapy)",
+    "top_notes": [
+      "Soap Accord",
+      "Bergamot",
+      "Pink Pepper"
+    ],
+    "heart_notes": [
+      "Lavender",
+      "Jasmine",
+      "Rose"
+    ],
+    "base_notes": [
+      "White Musk",
+      "Coconut",
+      "Patchouli"
+    ],
+    "vibe": "Warm white bubbles and freshly washed skin - a cocoon of soft soapy musk.",
+    "price_range_usd": "$89-170",
+    "image": "/public/perfumes/maison-margiela-replica-bubble-bath.webp",
+    "source_url": "https://www.maisonmargiela-fragrances.us/fragrances",
+    "cutout": "/public/product-images/maison-margiela-replica-bubble-bath.png",
+    "gallery": [
+      "/public/perfume-gallery/maison-margiela-replica-bubble-bath-2.avif",
+      "/public/perfume-gallery/maison-margiela-replica-bubble-bath-3.webp"
+    ]
+  },
+  {
+    "id": 71,
+    "slug": "jo-malone-london-wood-sage-sea-salt",
+    "category": "unisex",
+    "brand": "Jo Malone London",
+    "name": "Wood Sage & Sea Salt",
+    "year": "2014",
+    "perfumer": "Marie Salamagne",
+    "concentration": "Cologne",
+    "scent_family": "Aromatic Aquatic (Salty Herbal)",
+    "top_notes": [
+      "Ambrette"
+    ],
+    "heart_notes": [
+      "Sea Salt",
+      "Mineral Notes"
+    ],
+    "base_notes": [
+      "Sage"
+    ],
+    "vibe": "A windswept British coast - mineral sea spray over earthy sage and driftwood.",
+    "price_range_usd": "$95-175",
+    "image": "/public/perfumes/jo-malone-london-wood-sage-sea-salt.webp",
+    "source_url": "https://www.jomalone.com/wood-sage-sea-salt-cologne.html",
+    "cutout": "/public/product-images/jo-malone-london-wood-sage-sea-salt.png",
+    "gallery": [
+      "/public/perfume-gallery/jo-malone-london-wood-sage-sea-salt-2.webp",
+      "/public/perfume-gallery/jo-malone-london-wood-sage-sea-salt-3.webp"
+    ]
+  },
+  {
+    "id": 72,
+    "slug": "jo-malone-london-lime-basil-mandarin",
+    "category": "unisex",
+    "brand": "Jo Malone London",
+    "name": "Lime Basil & Mandarin",
+    "year": "1999",
+    "perfumer": "Jo Malone",
+    "concentration": "Cologne",
+    "scent_family": "Citrus Aromatic",
+    "top_notes": [
+      "Lime",
+      "Mandarin Orange",
+      "Bergamot"
+    ],
+    "heart_notes": [
+      "Basil",
+      "White Thyme",
+      "Lilac",
+      "Iris"
+    ],
+    "base_notes": [
+      "Patchouli",
+      "Vetiver",
+      "White Musk",
+      "Amber"
+    ],
+    "vibe": "Peppery basil over sparkling lime - the signature scent of modern British chic.",
+    "price_range_usd": "$95-175",
+    "image": "/public/perfumes/jo-malone-london-lime-basil-mandarin.jpg",
+    "source_url": "https://www.jomalone.com/lime-basil-mandarin-cologne.html",
+    "cutout": "/public/product-images/jo-malone-london-lime-basil-mandarin.png",
+    "gallery": [
+      "/public/perfume-gallery/jo-malone-london-lime-basil-mandarin-2.webp",
+      "/public/perfume-gallery/jo-malone-london-lime-basil-mandarin-3.jpg"
+    ]
+  },
+  {
+    "id": 73,
+    "slug": "jo-malone-london-english-pear-freesia",
+    "category": "unisex",
+    "brand": "Jo Malone London",
+    "name": "English Pear & Freesia",
+    "year": "2010",
+    "perfumer": "Christine Nagel",
+    "concentration": "Cologne",
+    "scent_family": "Fruity Floral",
+    "top_notes": [
+      "William Pear",
+      "Melon"
+    ],
+    "heart_notes": [
+      "Freesia",
+      "Rose"
+    ],
+    "base_notes": [
+      "Musk",
+      "Patchouli",
+      "Rhubarb",
+      "Amber"
+    ],
+    "vibe": "Crisp autumn pears with white freesia - juicy, soft and quintessentially English.",
+    "price_range_usd": "$95-175",
+    "image": "/public/perfumes/jo-malone-london-english-pear-freesia.webp",
+    "source_url": "https://www.jomalone.com/english-pear-freesia-cologne.html",
+    "cutout": "/public/product-images/jo-malone-london-english-pear-freesia.png",
+    "gallery": [
+      "/public/perfume-gallery/jo-malone-london-english-pear-freesia-2.avif",
+      "/public/perfume-gallery/jo-malone-london-english-pear-freesia-3.webp"
+    ]
+  },
+  {
+    "id": 74,
+    "slug": "jo-malone-london-nectarine-blossom-honey",
+    "category": "unisex",
+    "brand": "Jo Malone London",
+    "name": "Nectarine Blossom & Honey",
+    "year": "2005",
+    "perfumer": "",
+    "concentration": "Cologne",
+    "scent_family": "Fruity Gourmand (Honeyed)",
+    "top_notes": [
+      "Blackcurrant",
+      "Green Notes",
+      "Petitgrain"
+    ],
+    "heart_notes": [
+      "Nectarine",
+      "Acacia Honey",
+      "Orange Blossom"
+    ],
+    "base_notes": [
+      "Peach",
+      "Plum",
+      "Vetiver"
+    ],
+    "vibe": "Jammy nectarine drizzled with acacia honey - a sunlit orchard picnic.",
+    "price_range_usd": "$95-175",
+    "image": "/public/perfumes/jo-malone-london-nectarine-blossom-honey.webp",
+    "source_url": "https://www.jomalone.com/nectarine-blossom-honey-cologne.html",
+    "cutout": "/public/product-images/jo-malone-london-nectarine-blossom-honey.png",
+    "gallery": [
+      "/public/perfume-gallery/jo-malone-london-nectarine-blossom-honey-2.webp",
+      "/public/perfume-gallery/jo-malone-london-nectarine-blossom-honey-3.webp"
+    ]
+  },
+  {
+    "id": 75,
+    "slug": "jo-malone-london-myrrh-tonka",
+    "category": "unisex",
+    "brand": "Jo Malone London",
+    "name": "Myrrh & Tonka",
+    "year": "2016",
+    "perfumer": "Mathilde Bijaoui",
+    "concentration": "Cologne Intense",
+    "scent_family": "Amber Woody (Resinous)",
+    "top_notes": [
+      "Lavender"
+    ],
+    "heart_notes": [
+      "Omumbiri Myrrh"
+    ],
+    "base_notes": [
+      "Tonka Bean",
+      "Almond",
+      "Vanilla"
+    ],
+    "vibe": "Golden myrrh resin melting into almond-tonka warmth - noble and intoxicating.",
+    "price_range_usd": "$165-230",
+    "image": "/public/perfumes/jo-malone-london-myrrh-tonka.webp",
+    "source_url": "https://www.jomalone.com/myrrh-tonka-cologne-intense.html",
+    "cutout": "/public/product-images/jo-malone-london-myrrh-tonka.png",
+    "gallery": [
+      "/public/perfume-gallery/jo-malone-london-myrrh-tonka-2.webp",
+      "/public/perfume-gallery/jo-malone-london-myrrh-tonka-3.jpg"
+    ]
+  }
+]
