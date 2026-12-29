@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/src/styles/catalog.css?v=14" />
+    <link rel="stylesheet" href="/src/styles/catalog.css?v=23" />
     <link rel="stylesheet" href="/src/styles/transitions.css?v=3" />
   </head>
   <body>
@@ -37,6 +37,17 @@
             aria-expanded="false"
             aria-controls="search-dropdown"
           />
+          <button
+            type="button"
+            class="search-clear"
+            id="search-clear"
+            aria-label="Clear search and filters"
+            hidden
+          >
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path d="M4 4l8 8M12 4L4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
         </div>
 
         <div class="search-dropdown" id="search-dropdown" hidden>
@@ -56,6 +67,7 @@
       </div>
 
       <nav class="header-nav" aria-label="Primary">
+        <a href="/families.html">Families</a>
         <a href="/catalog.html">Library</a>
         <a href="/quiz.html">Scent Test</a>
       </nav>
@@ -67,8 +79,11 @@
     <section class="shelf" id="shelf" aria-label="Perfume catalog shelf">
       <div class="stage" id="stage"></div>
       <div class="empty-state" id="empty-state" hidden>
-        <p>No matches.</p>
-        <button type="button" class="box lbl" id="empty-clear">Clear</button>
+        <p class="empty-msg" id="empty-msg">No matches found, try another key note</p>
+        <div class="empty-alts" id="empty-alts" hidden>
+          <div class="empty-alts-row" id="empty-alts-row"></div>
+        </div>
+        <button type="button" class="box lbl" id="empty-clear">Clear all</button>
       </div>
     </section>
 
@@ -76,8 +91,26 @@
     <div class="cap" aria-live="polite">
       <span class="ln t" id="capT"></span>
       <span class="ln s lbl" id="capS"></span>
-      <span class="ln y" id="capY"></span>
+      <span class="ln note-cue" id="capN"></span>
+      <label class="cap-compare" id="capCompareWrap" hidden>
+        <input type="checkbox" id="capCompareCheck" />
+        <span class="cap-check-box" aria-hidden="true"></span>
+        <span>Compare</span>
+      </label>
     </div>
+
+    <!-- Floating Bottom-Right Compare Mode Switch -->
+    <button
+      type="button"
+      class="compare-mode-btn"
+      id="compare-mode-btn"
+      aria-pressed="false"
+    >
+      <span class="cmp-switch-track" aria-hidden="true">
+        <span class="cmp-switch-thumb"></span>
+      </span>
+      <span>Compare</span>
+    </button>
 
     <button type="button" class="arrow l" id="prev" aria-label="Previous perfume">
       <svg viewBox="0 0 18 10" aria-hidden="true">
@@ -108,10 +141,13 @@
 
         <span class="ln credit"><span id="dPerfumer"></span></span>
         <span class="ln">
-          <span>
+          <span class="detail-actions">
             <a class="watch lbl" id="watch" href="#" target="_blank" rel="noopener noreferrer">
               View on Brand Site ↗
             </a>
+            <button type="button" class="compare-toggle lbl" id="dCompareBtn">
+              Compare
+            </button>
           </span>
         </span>
       </div>
@@ -121,6 +157,28 @@
       </div>
     </div>
 
-    <script type="module" src="/src/catalog.js?v=14"></script>
+    <!-- Bottom Comparison Tray (hidden until 1+ perfume selected) -->
+    <div class="compare-tray" id="compare-tray" aria-label="Comparison tray">
+      <div class="cmp-tray-items" id="cmp-tray-items"></div>
+      <div class="cmp-tray-actions">
+        <button type="button" class="cmp-tray-open" id="cmp-open-btn" disabled>Compare</button>
+        <button type="button" class="cmp-tray-clear" id="cmp-clear-btn">Clear</button>
+      </div>
+    </div>
+
+    <!-- Side-by-Side Comparison Overlay -->
+    <div class="compare-modal" id="compare-modal" role="dialog" aria-modal="true" aria-label="Compare perfumes" hidden>
+      <button type="button" class="close-icon" id="cmp-close" aria-label="Close comparison">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="cmp-inner">
+        <h2 class="cmp-heading">Compare</h2>
+        <div class="cmp-grid" id="cmp-grid"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/catalog.js?v=22"></script>
   </body>
 </html>

@@ -6,6 +6,7 @@ const shelf = $('shelf');
 const detail = $('detail');
 const searchShell = $('search-shell');
 const searchInput = $('search-input');
+const searchClear = $('search-clear');
 const searchDropdown = $('search-dropdown');
 const searchBackdrop = $('search-backdrop');
 const selectedTagsEl = $('selected-tags');
@@ -13,6 +14,9 @@ const ddCategories = $('dd-categories');
 const ddFamilies = $('dd-families');
 const ddNotes = $('dd-notes');
 const emptyStateEl = $('empty-state');
+const emptyMsgEl = $('empty-msg');
+const emptyAltsEl = $('empty-alts');
+const emptyAltsRowEl = $('empty-alts-row');
 const emptyClear = $('empty-clear');
 
 const CATEGORIES = [
@@ -67,6 +71,104 @@ const KEY_NOTES = [
   { label: 'Mint', img: '/public/ingredients/mint.jpg' },
 ];
 
+const NOTE_ALTERNATIVES = [
+  { keys: ['hinoki', 'cypress', 'pine', 'fir', 'spruce', 'forest', 'woody', 'wood', 'bamboo', 'eucalyptus', 'juniper'], alts: ['Cedar', 'Sandalwood', 'Vetiver', 'Cypress'] },
+  { keys: ['smoke', 'smoky', 'ash', 'bonfire', 'charcoal', 'birch', 'incense', 'frankincense'], alts: ['Amber', 'Cedar', 'Patchouli', 'Vetiver'] },
+  { keys: ['matcha', 'green tea', 'oolong', 'tea', 'herbal', 'green', 'leaf', 'grass'], alts: ['Mint', 'Vetiver', 'Bergamot', 'Lavender'] },
+  { keys: ['cherry', 'berry', 'strawberry', 'raspberry', 'peach', 'plum', 'fruity', 'sweet'], alts: ['Vanilla', 'Tonka Bean', 'Rose', 'Mandarin'] },
+  { keys: ['cocoa', 'chocolate', 'caramel', 'honey', 'praline', 'coffee', 'espresso', 'gourmand'], alts: ['Vanilla', 'Tonka Bean', 'Amber', 'Sandalwood'] },
+  { keys: ['coconut', 'solar', 'tropical', 'sunscreen', 'beach', 'sea', 'ocean', 'marine', 'salt', 'aquatic'], alts: ['Bergamot', 'Orange Blossom', 'Musk', 'Lemon'] },
+  { keys: ['lily', 'magnolia', 'gardenia', 'peony', 'freesia', 'violet', 'floral', 'flower', 'petal'], alts: ['Jasmine', 'Rose', 'Tuberose', 'Iris'] },
+  { keys: ['yuzu', 'blood orange', 'lime', 'citron', 'pomelo', 'citrus', 'fresh', 'clean', 'soap'], alts: ['Bergamot', 'Grapefruit', 'Lemon', 'Mandarin'] },
+  { keys: ['suede', 'leather', 'animalic', 'spicy', 'pepper', 'cinnamon', 'cardamom', 'saffron', 'oud', 'agarwood'], alts: ['Amber', 'Pink Pepper', 'Cedar', 'Patchouli'] },
+];
+
+const DEFAULT_ALTERNATIVES = ['Bergamot', 'Cedar', 'Vanilla', 'Musk'];
+
+function getAlternativeNotes(rawQuery) {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return DEFAULT_ALTERNATIVES;
+  for (const group of NOTE_ALTERNATIVES) {
+    if (group.keys.some((k) => q.includes(k) || k.includes(q))) {
+      return group.alts;
+    }
+  }
+  return DEFAULT_ALTERNATIVES;
+}
+
+function getActiveNoteTerms() {
+  const terms = [...selectedNotes];
+  const q = queryText.trim();
+  if (q && !terms.some((t) => t.toLowerCase() === q.toLowerCase())) {
+    terms.push(q);
+  }
+  return terms;
+}
+
+function getMatchedNoteCue(p) {
+  const terms = getActiveNoteTerms();
+  if (!terms.length) return '';
+  const hits = [];
+  for (const term of terms) {
+    const t = term.toLowerCase();
+    const layers = [];
+    if (p.base_notes.some((n) => n.toLowerCase().includes(t))) layers.push('Base');
+    if (p.heart_notes.some((n) => n.toLowerCase().includes(t))) layers.push('Heart');
+    if (p.top_notes.some((n) => n.toLowerCase().includes(t))) layers.push('Top');
+    if (layers.length) {
+      const label = term.charAt(0).toUpperCase() + term.slice(1);
+      hits.push(`${label} · ${layers.join(' / ')}`);
+    }
+  }
+  return hits.join('   •   ');
+}
+
+function noteProminenceScore(p) {
+  const terms = getActiveNoteTerms();
+  if (!terms.length) return 0;
+  let score = 0;
+  for (const term of terms) {
+    const t = term.toLowerCase();
+    if (p.base_notes.some((n) => n.toLowerCase().includes(t))) score += 3;
+    if (p.heart_notes.some((n) => n.toLowerCase().includes(t))) score += 2;
+    if (p.top_notes.some((n) => n.toLowerCase().includes(t))) score += 1;
+  }
+  return score;
+}
+
+function applyAlternativeNote(note) {
+  queryText = '';
+  searchInput.value = '';
+  selectedNotes.add(note);
+  // If combining with existing category/family filters still yields 0 matches, relax them
+  if (!allPerfumes.some(matchesFilters)) {
+    selectedCategories.clear();
+    selectedFamilies.clear();
+    selectedNotes.clear();
+    selectedNotes.add(note);
+  }
+  renderSelectedTags();
+  syncDropdownPills();
+  buildShelf();
+}
+
+function renderEmptyState() {
+  const q = queryText.trim();
+  emptyMsgEl.textContent = 'No matches found, try another key note';
+  const alts = getAlternativeNotes(q).slice(0, 3);
+  emptyAltsRowEl.innerHTML = '';
+  alts.forEach((note) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'filter-pill';
+    chip.textContent = note;
+    chip.addEventListener('click', () => applyAlternativeNote(note));
+    emptyAltsRowEl.appendChild(chip);
+  });
+  emptyAltsEl.hidden = false;
+  emptyStateEl.hidden = false;
+}
+
 let allPerfumes = [];
 let items = [];
 let nodes = [];
@@ -92,7 +194,22 @@ let T = 0;
 let hover = -1;
 let active = -1;
 let isOpen = false;
+let isCompareOpen = false;
+let compareMode = false;
+let compareSlugs = [];
 let onCenter = false;
+
+const compareModeBtn = $('compare-mode-btn');
+const capCompareWrap = $('capCompareWrap');
+const capCompareCheck = $('capCompareCheck');
+const dCompareBtn = $('dCompareBtn');
+const compareTray = $('compare-tray');
+const cmpTrayItems = $('cmp-tray-items');
+const cmpOpenBtn = $('cmp-open-btn');
+const cmpClearBtn = $('cmp-clear-btn');
+const compareModal = $('compare-modal');
+const cmpClose = $('cmp-close');
+const cmpGrid = $('cmp-grid');
 
 let mx = W / 2;
 let my = window.innerHeight / 2;
@@ -191,8 +308,9 @@ function setActive(i, dir) {
   const p = items[i];
   swapCaption($('capT'), p.name, dir);
   swapCaption($('capS'), `${p.brand} · ${p.scent_family}`, dir);
-  swapCaption($('capY'), `${p.year}  /  ${p.concentration}  /  ${p.price_range_usd}`, dir);
+  swapCaption($('capN'), getMatchedNoteCue(p), dir);
   syncArrows();
+  syncShelfCompareCheckbox();
 }
 
 /* ---------- Filtering ---------- */
@@ -261,8 +379,19 @@ function renderSelectedTags() {
     addChip(label, () => toggleSet(selectedNotes, label));
   }
 
-  const hasAny = selectedCategories.size || selectedFamilies.size || selectedNotes.size;
-  searchInput.placeholder = hasAny ? '' : 'What are you looking for';
+  const hasTags = selectedCategories.size || selectedFamilies.size || selectedNotes.size;
+  searchInput.placeholder = hasTags ? '' : 'What are you looking for';
+  syncSearchClear();
+}
+
+function syncSearchClear() {
+  if (!searchClear) return;
+  const hasAny =
+    selectedCategories.size > 0 ||
+    selectedFamilies.size > 0 ||
+    selectedNotes.size > 0 ||
+    queryText.trim().length > 0;
+  searchClear.hidden = !hasAny;
 }
 
 function syncDropdownPills() {
@@ -331,27 +460,47 @@ function buildDropdown() {
   syncDropdownPills();
 }
 
+let dropdownCloseTimer = null;
+
 function openDropdown() {
   if (dropdownOpen || isOpen) return;
+  clearTimeout(dropdownCloseTimer);
   dropdownOpen = true;
   searchShell.classList.add('is-open');
   searchDropdown.hidden = false;
   searchBackdrop.hidden = false;
   searchInput.setAttribute('aria-expanded', 'true');
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (!dropdownOpen) return;
+      searchDropdown.classList.add('is-open');
+      searchBackdrop.classList.add('is-open');
+    });
+  });
 }
 
 function closeDropdown() {
   if (!dropdownOpen) return;
   dropdownOpen = false;
   searchShell.classList.remove('is-open');
-  searchDropdown.hidden = true;
-  searchBackdrop.hidden = true;
+  searchDropdown.classList.remove('is-open');
+  searchBackdrop.classList.remove('is-open');
   searchInput.setAttribute('aria-expanded', 'false');
+  clearTimeout(dropdownCloseTimer);
+  dropdownCloseTimer = setTimeout(() => {
+    if (!dropdownOpen) {
+      searchDropdown.hidden = true;
+      searchBackdrop.hidden = true;
+    }
+  }, reduce ? 160 : 170);
 }
 
 /* ---------- Shelf ---------- */
 function buildShelf() {
   items = allPerfumes.filter(matchesFilters);
+  if (getActiveNoteTerms().length) {
+    items.sort((a, b) => noteProminenceScore(b) - noteProminenceScore(a));
+  }
 
   stage.innerHTML = '';
   nodes = [];
@@ -361,14 +510,16 @@ function buildShelf() {
   hover = -1;
 
   if (!items.length) {
-    emptyStateEl.hidden = false;
+    renderEmptyState();
     $('capT').innerHTML = '';
     $('capS').innerHTML = '';
-    $('capY').innerHTML = '';
+    $('capN').innerHTML = '';
+    capCompareWrap.hidden = true;
     syncArrows();
     return;
   }
   emptyStateEl.hidden = true;
+  emptyAltsEl.hidden = true;
 
   items.forEach((p, idx) => {
     const btn = document.createElement('button');
@@ -443,10 +594,11 @@ function openDetail() {
   const p = items[active];
   $('dS').textContent = `${p.brand} · ${p.category === 'male' ? 'Men' : p.category === 'female' ? 'Women' : 'Unisex'}`;
   $('dT').textContent = p.name;
-  $('dM').textContent = `${p.year}  /  ${formatConcentration(p.concentration)}  /  ${p.scent_family}  /  ${p.price_range_usd}`;
+  $('dM').textContent = `${p.year}  /  ${formatConcentration(p.concentration)}  /  ${p.scent_family}`;
   $('dP').textContent = p.vibe;
   $('dPerfumer').textContent = p.perfumer ? `Perfumer: ${p.perfumer}` : '';
   $('watch').href = p.source_url;
+  syncDetailCompareBtn();
 
   const poster = $('dPoster');
   const gallery = $('dGallery');
@@ -466,17 +618,20 @@ function openDetail() {
   poster.scrollTop = 0;
 
   $('dNotes').innerHTML = `
-    <div>
-      <p class="pyr-col-label">Top Notes <span class="pyr-time">0–15 min</span></p>
+    <div class="pyr-col">
+      <p class="pyr-col-label">Top Notes</p>
       <p class="pyr-col-val">${p.top_notes.join(', ') || '—'}</p>
+      <p class="pyr-time">0–15 min</p>
     </div>
-    <div>
-      <p class="pyr-col-label">Heart Notes <span class="pyr-time">1–3 hrs</span></p>
+    <div class="pyr-col">
+      <p class="pyr-col-label">Heart Notes</p>
       <p class="pyr-col-val">${p.heart_notes.join(', ') || '—'}</p>
+      <p class="pyr-time">1–3 hrs</p>
     </div>
-    <div>
-      <p class="pyr-col-label">Base Notes <span class="pyr-time">4+ hrs</span></p>
+    <div class="pyr-col">
+      <p class="pyr-col-label">Base Notes</p>
       <p class="pyr-col-val">${p.base_notes.join(', ') || '—'}</p>
+      <p class="pyr-time">4+ hrs</p>
     </div>
   `;
 
@@ -536,6 +691,164 @@ function closeDetail() {
   isOpen = false;
 }
 
+/* ---------- Side-by-Side Comparison ---------- */
+function syncDetailCompareBtn() {
+  if (!dCompareBtn || !items[active]) return;
+  const slug = items[active].slug;
+  const added = compareSlugs.includes(slug);
+  dCompareBtn.classList.toggle('is-added', added);
+  dCompareBtn.textContent = added ? 'Added' : 'Compare';
+}
+
+function syncShelfCompareCheckbox() {
+  const show = compareMode && !!items[active];
+  capCompareWrap.hidden = !show;
+  if (show) {
+    const slug = items[active].slug;
+    const checked = compareSlugs.includes(slug);
+    capCompareCheck.checked = checked;
+    capCompareCheck.disabled = !checked && compareSlugs.length >= 3;
+  }
+}
+
+function toggleCompareMode() {
+  compareMode = !compareMode;
+  compareModeBtn.classList.toggle('is-on', compareMode);
+  compareModeBtn.setAttribute('aria-pressed', String(compareMode));
+  syncShelfCompareCheckbox();
+}
+
+function toggleCompare(slug) {
+  if (!slug) return;
+  const idx = compareSlugs.indexOf(slug);
+  if (idx >= 0) {
+    compareSlugs.splice(idx, 1);
+  } else {
+    if (compareSlugs.length >= 3) return;
+    compareSlugs.push(slug);
+  }
+  syncDetailCompareBtn();
+  syncShelfCompareCheckbox();
+  renderCompareTray();
+  if (isCompareOpen) {
+    if (compareSlugs.length < 2) closeCompare();
+    else renderCompareGrid();
+  }
+}
+
+function renderCompareTray() {
+  cmpTrayItems.innerHTML = '';
+  const selected = compareSlugs
+    .map((slug) => allPerfumes.find((p) => p.slug === slug))
+    .filter(Boolean);
+
+  selected.forEach((p) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'cmp-chip';
+    chip.setAttribute('aria-label', `Remove ${p.name}`);
+    chip.innerHTML = `<img src="${p.cutout || p.image || ''}" alt="" /><span>${p.name}</span><span class="cmp-chip-x" aria-hidden="true">×</span>`;
+    chip.addEventListener('click', () => toggleCompare(p.slug));
+    cmpTrayItems.appendChild(chip);
+  });
+
+  cmpOpenBtn.disabled = selected.length < 2;
+  cmpOpenBtn.textContent = selected.length >= 2 ? `Compare (${selected.length})` : 'Compare';
+  compareTray.classList.toggle('is-visible', selected.length > 0 && !isCompareOpen);
+}
+
+function getSharedNoteKeys(list) {
+  const counts = new Map();
+  list.forEach((p) => {
+    const uniq = new Set(
+      [...p.top_notes, ...p.heart_notes, ...p.base_notes].map((n) => n.trim().toLowerCase())
+    );
+    uniq.forEach((k) => counts.set(k, (counts.get(k) || 0) + 1));
+  });
+  return new Set([...counts.entries()].filter(([, c]) => c >= 2).map(([k]) => k));
+}
+
+function renderCompareNotes(notes, shared) {
+  if (!notes || !notes.length) return '<span class="cmp-meta">—</span>';
+  return notes
+    .map((n) => {
+      const isShared = shared.has(n.trim().toLowerCase());
+      return `<span class="cmp-note${isShared ? ' is-shared' : ''}">${n}</span>`;
+    })
+    .join('');
+}
+
+function renderCompareGrid() {
+  const list = compareSlugs
+    .map((slug) => allPerfumes.find((p) => p.slug === slug))
+    .filter(Boolean);
+  const shared = getSharedNoteKeys(list);
+  cmpGrid.style.setProperty('--cmp-cols', String(Math.max(2, list.length)));
+  cmpGrid.innerHTML = list
+    .map(
+      (p) => `
+      <div class="cmp-col">
+        <button type="button" class="cmp-remove" data-slug="${p.slug}" aria-label="Remove ${p.name}">×</button>
+        <div class="cmp-bottle">
+          <img src="${p.cutout || p.image || ''}" alt="${p.brand} ${p.name}" />
+        </div>
+        <div class="cmp-title-block">
+          <span class="cmp-brand lbl">${p.brand}</span>
+          <h3 class="cmp-name">${p.name}</h3>
+          <span class="cmp-meta">${formatConcentration(p.concentration)} · ${p.scent_family}</span>
+        </div>
+        <div class="cmp-section">
+          <div class="cmp-sec-head">
+            <span class="cmp-sec-label">Top Notes</span>
+            <span class="cmp-sec-time">0–15 min</span>
+          </div>
+          <div class="cmp-notes">${renderCompareNotes(p.top_notes, shared)}</div>
+        </div>
+        <div class="cmp-section">
+          <div class="cmp-sec-head">
+            <span class="cmp-sec-label">Heart Notes</span>
+            <span class="cmp-sec-time">1–3 hrs</span>
+          </div>
+          <div class="cmp-notes">${renderCompareNotes(p.heart_notes, shared)}</div>
+        </div>
+        <div class="cmp-section">
+          <div class="cmp-sec-head">
+            <span class="cmp-sec-label">Base Notes</span>
+            <span class="cmp-sec-time">4+ hrs</span>
+          </div>
+          <div class="cmp-notes">${renderCompareNotes(p.base_notes, shared)}</div>
+        </div>
+      </div>`
+    )
+    .join('');
+
+  cmpGrid.querySelectorAll('.cmp-remove').forEach((btn) => {
+    btn.addEventListener('click', () => toggleCompare(btn.dataset.slug));
+  });
+}
+
+function openCompare() {
+  if (compareSlugs.length < 2) return;
+  closeDropdown();
+  isCompareOpen = true;
+  renderCompareGrid();
+  compareTray.classList.remove('is-visible');
+  compareModal.hidden = false;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => compareModal.classList.add('is-open'));
+  });
+}
+
+function closeCompare() {
+  if (!isCompareOpen) return;
+  isCompareOpen = false;
+  compareModal.classList.remove('is-open');
+  setTimeout(() => {
+    if (!isCompareOpen) compareModal.hidden = true;
+  }, reduce ? 0 : 260);
+  renderCompareTray();
+}
+
 /* ---------- Events ---------- */
 searchInput.addEventListener('focus', openDropdown);
 $('search-bar').addEventListener('click', () => {
@@ -544,7 +857,13 @@ $('search-bar').addEventListener('click', () => {
 });
 searchInput.addEventListener('input', (e) => {
   queryText = e.target.value;
+  syncSearchClear();
   buildShelf();
+});
+searchClear.addEventListener('click', (e) => {
+  e.stopPropagation();
+  clearAllFilters();
+  searchInput.focus();
 });
 searchBackdrop.addEventListener('click', closeDropdown);
 emptyClear.addEventListener('click', clearAllFilters);
@@ -552,9 +871,24 @@ emptyClear.addEventListener('click', clearAllFilters);
 $('prev').addEventListener('click', () => go(Math.round(T) - 1));
 $('next').addEventListener('click', () => go(Math.round(T) + 1));
 $('close').addEventListener('click', closeDetail);
+compareModeBtn.addEventListener('click', toggleCompareMode);
+capCompareCheck.addEventListener('change', () => {
+  if (items[active]) toggleCompare(items[active].slug);
+});
+dCompareBtn.addEventListener('click', () => {
+  if (items[active]) toggleCompare(items[active].slug);
+});
+cmpOpenBtn.addEventListener('click', openCompare);
+cmpClearBtn.addEventListener('click', () => {
+  compareSlugs = [];
+  syncDetailCompareBtn();
+  syncShelfCompareCheckbox();
+  renderCompareTray();
+});
+cmpClose.addEventListener('click', closeCompare);
 
 shelf.addEventListener('pointerdown', (e) => {
-  if (isOpen || dropdownOpen) return;
+  if (isOpen || dropdownOpen || isCompareOpen) return;
   dragging = true;
   dragMoved = false;
   dx0 = e.clientX;
@@ -573,7 +907,7 @@ window.addEventListener('pointerup', () => {
 window.addEventListener(
   'wheel',
   (e) => {
-    if (isOpen || dropdownOpen) return;
+    if (isOpen || dropdownOpen || isCompareOpen) return;
     const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     T = clampTarget(T + (delta / slotW) * 0.48);
     clearTimeout(wheelTimer);
@@ -585,6 +919,10 @@ window.addEventListener(
 );
 
 window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && isCompareOpen) {
+    closeCompare();
+    return;
+  }
   if (e.key === 'Escape' && dropdownOpen) {
     closeDropdown();
     searchInput.blur();
@@ -594,7 +932,7 @@ window.addEventListener('keydown', (e) => {
     closeDetail();
     return;
   }
-  if (isOpen || dropdownOpen) return;
+  if (isOpen || dropdownOpen || isCompareOpen) return;
   if (e.key === 'ArrowRight') go(Math.round(T) + 1);
   if (e.key === 'ArrowLeft') go(Math.round(T) - 1);
   if (e.key === 'Enter' && document.activeElement === document.body) openDetail();

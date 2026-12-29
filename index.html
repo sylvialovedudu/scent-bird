@@ -10,13 +10,15 @@
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/src/styles/home.css?v=8" />
+    <link rel="stylesheet" href="/src/styles/home.css?v=10" />
     <link rel="stylesheet" href="/src/styles/transitions.css?v=3" />
   </head>
   <body>
+    <div class="grain" aria-hidden="true"></div>
     <header class="site-header" id="site-header">
       <a class="header-brand" href="/index.html">Scent Bird</a>
       <nav class="header-nav" aria-label="Primary">
+        <a href="/families.html">Families</a>
         <a href="/catalog.html">Library</a>
         <a href="/quiz.html">Scent Test</a>
       </nav>
@@ -28,7 +30,7 @@
         <img class="hero-bg" src="/public/home/hero.png" alt="" />
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="hero-content">
-          <h1 class="hero-title" data-blur-text="once" data-stagger="42">
+          <h1 class="hero-title" data-blur-text="once" data-stagger="26">
             Scents That Tell Your Story
           </h1>
           <p class="hero-sub">
@@ -250,6 +252,6 @@
     </footer>
 
     <script type="module" src="/src/components/smoothScroll.js?v=2"></script>
-    <script type="module" src="/src/home.js?v=10"></script>
+    <script type="module" src="/src/home.js?v=11"></script>
   </body>
 </html>

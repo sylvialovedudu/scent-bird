@@ -15,7 +15,7 @@ window.addEventListener('scroll', updateHeader, { passive: true });
       from { opacity:0, filter:blur(10px), y:.25em, scale:1.15 }
       to   { opacity:1, filter:blur(0px),  y:0,     scale:1 }
    --------------------------------------------------------- */
-function splitIntoBlurChars(el, staggerMs = 70, accelerate = false) {
+function splitIntoBlurChars(el, staggerMs = 70) {
   const lines = el.innerHTML
     .split(/<br\s*\/?>/i)
     .map((line) => line.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim())
@@ -25,10 +25,7 @@ function splitIntoBlurChars(el, staggerMs = 70, accelerate = false) {
   el.textContent = '';
 
   const chars = [];
-  const totalUnits = fullText.length;
-  const halfUnit = Math.floor(totalUnits / 2);
   let idx = 0;
-  let elapsed = 0;
 
   lines.forEach((line, lIdx) => {
     const words = line.split(' ');
@@ -41,16 +38,7 @@ function splitIntoBlurChars(el, staggerMs = 70, accelerate = false) {
         const span = document.createElement('span');
         span.className = 'blur-char';
         span.textContent = ch;
-        if (accelerate) {
-          const isSecondHalf = idx >= halfUnit;
-          const step = isSecondHalf ? Math.max(10, Math.round(staggerMs * 0.34)) : staggerMs;
-          const dur = isSecondHalf ? 220 : 420;
-          span.style.setProperty('--char-delay', `${elapsed}ms`);
-          span.style.setProperty('--char-dur', `${dur}ms`);
-          elapsed += step;
-        } else {
-          span.style.setProperty('--char-delay', `${idx * staggerMs}ms`);
-        }
+        span.style.setProperty('--char-delay', `${idx * staggerMs}ms`);
         wordSpan.appendChild(span);
         chars.push(span);
         idx++;
@@ -59,9 +47,6 @@ function splitIntoBlurChars(el, staggerMs = 70, accelerate = false) {
       el.appendChild(wordSpan);
       if (wIdx < words.length - 1) {
         el.appendChild(document.createTextNode(' '));
-        if (accelerate) {
-          elapsed += idx >= halfUnit ? Math.max(10, Math.round(staggerMs * 0.34)) : staggerMs;
-        }
         idx++;
       }
     });
@@ -82,8 +67,7 @@ function setupBlurText() {
   nodes.forEach((el) => {
     const mode = el.dataset.blurText;
     const staggerMs = Number(el.dataset.stagger) || 70;
-    const accelerate = mode === 'once';
-    const chars = splitIntoBlurChars(el, staggerMs, accelerate);
+    const chars = splitIntoBlurChars(el, staggerMs);
     const totalInMs = chars.length * staggerMs + 420;
 
     const playIn = () => {
