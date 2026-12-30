@@ -1,0 +1,98 @@
+/* Scent Bird — Bilingual EN / 繁體中文 Switch & Typography Pairing */
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 2px;
+  font-family: "Inter Tight", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 180ms ease;
+}
+
+.lang-toggle span {
+  opacity: 0.42;
+  transition: opacity 180ms ease;
+}
+
+.lang-toggle span.is-active {
+  opacity: 1;
+  font-weight: 500;
+}
+
+.lang-toggle .lang-sep {
+  opacity: 0.28;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lang-toggle:hover span {
+    opacity: 0.85;
+  }
+  .lang-toggle:hover span.is-active {
+    opacity: 1;
+  }
+}
+
+/* Use crisp sans-serif (黑體) for all Traditional Chinese copy & display headings */
+html[data-lang="zh"] body,
+html[data-lang="zh"] .hero-title,
+html[data-lang="zh"] .statement-title,
+html[data-lang="zh"] .editorial-copy,
+html[data-lang="zh"] .families-heading,
+html[data-lang="zh"] .family-list button,
+html[data-lang="zh"] .cta-copy,
+html[data-lang="zh"] .note-btn,
+html[data-lang="zh"] .hero-tag,
+html[data-lang="zh"] .cap .t,
+html[data-lang="zh"] .detail h2,
+html[data-lang="zh"] .cmp-heading,
+html[data-lang="zh"] .cmp-name,
+html[data-lang="zh"] .question-title,
+html[data-lang="zh"] .result-title,
+html[data-lang="zh"] h1,
+html[data-lang="zh"] h2,
+html[data-lang="zh"] h3 {
+  font-family: "Inter Tight", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+/* Fix Chinese horizontal overflow inside Blur-In Letters (no word spaces in CJK) */
+html[data-lang="zh"] .blur-word {
+  display: inline;
+  white-space: normal;
+}
+
+/* Give Chinese statement headline slightly smaller size & more generous leading */
+html[data-lang="zh"] .statement-title {
+  font-size: clamp(28px, 3.6vw, 48px);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* Keep Chinese editorial copy balanced inside viewport */
+html[data-lang="zh"] .editorial-copy {
+  max-width: min(88vw, 680px);
+  line-height: 1.65;
+}
+
+/* Quiz topbar right grouping & dead-center progress bar */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.topbar .progress-wrap {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}

@@ -7,10 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/styles/families.css?v=19" />
+    <link rel="stylesheet" href="/src/styles/i18n.css?v=3" />
     <link rel="stylesheet" href="/src/styles/transitions.css?v=3" />
   </head>
   <body>
@@ -18,9 +19,9 @@
     <header class="site-header is-hero" id="site-header">
       <a class="header-brand" href="/index.html">Scent Bird</a>
       <nav class="header-nav" aria-label="Primary">
-        <a href="/families.html" aria-current="page">Families</a>
-        <a href="/catalog.html">Library</a>
-        <a href="/quiz.html">Scent Test</a>
+        <a href="/families.html" aria-current="page" data-i18n="nav.families">Families</a>
+        <a href="/catalog.html" data-i18n="nav.library">Library</a>
+        <a href="/quiz.html" data-i18n="nav.quiz">Scent Test</a>
       </nav>
     </header>
 
@@ -32,15 +33,15 @@
             <div class="hero-oval-cover" aria-hidden="true"></div>
             <div class="hero-layout">
               <p class="hero-copy hero-copy-left">
-                <strong>Activate</strong> your scent<br />
-                <strong>Build</strong> with visual
+                <strong data-i18n="families.heroLeft1">Activate</strong><span data-i18n="families.heroLeft1Rest"> your scent</span><br />
+                <strong data-i18n="families.heroLeft2">Build</strong><span data-i18n="families.heroLeft2Rest"> with visual</span>
               </p>
               <div class="hero-ticker" aria-live="polite" aria-label="Fragrance families">
                 <div class="hero-ticker-track" id="hero-ticker-track"></div>
               </div>
               <p class="hero-copy hero-copy-right">
-                Find your signature through<br />
-                <strong>20 key notes</strong>
+                <span data-i18n="families.heroRight1">Find your signature through</span><br />
+                <strong data-i18n="families.heroRight2">20 key notes</strong>
               </p>
             </div>
           </div>
@@ -49,6 +50,6 @@
     </main>
 
     <script type="module" src="/src/components/smoothScroll.js?v=2"></script>
-    <script type="module" src="/src/families.js?v=12"></script>
+    <script type="module" src="/src/families.js?v=13"></script>
   </body>
 </html>

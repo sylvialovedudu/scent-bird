@@ -3,7 +3,17 @@
    - Active note name highlights (opacity 1 vs 0.42), right image slides bottom -> top
    - Between families: feathered oval portal expansion + blur/opacity dissolve (traced.life reference) */
 
+import { mountLangToggle, getLang, t, translateNote, translateFamily } from './i18n.js?v=1';
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+mountLangToggle('.header-nav');
+
+const FAMILY_DESC_ZH = {
+  floral: '柔和、浪漫而直覺。花香調以玫瑰、茉莉、鳶尾花與橙花等花瓣為核心，穿在身上彷彿置身晨間花園。',
+  fresh: '明亮、清爽且充滿活力。清新調以佛手柑、薄荷與乾淨薰衣草開場，從晨光到週末都非常自在。',
+  woody: '溫潤、踏實且內斂沉靜。木質調由雪松、檀香、香根草與廣藿香構築，帶來安定結構與持久深度。',
+  oriental: '溫暖、濃郁且帶細膩辛香。東方調將香草、琥珀與零陵香豆揉合粉紅胡椒，在微涼夜晚貼膚餘韻悠長。',
+};
 
 const FAMILIES_DATA = [
   {
@@ -345,9 +355,12 @@ document.body.appendChild(rail);
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const pill = document.createElement('div');
   pill.className = 'note-cursor-pill';
-  pill.textContent = 'View scents';
+  pill.textContent = t('families.cursorPill');
   pill.setAttribute('aria-hidden', 'true');
   document.body.appendChild(pill);
+  window.addEventListener('sb:langchange', () => {
+    pill.textContent = t('families.cursorPill');
+  });
 
   let cx = -100;
   let cy = -100;
@@ -393,6 +406,40 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     pill.classList.remove('is-visible');
   });
 }
+
+function applyFamiliesTranslations() {
+  const isZh = getLang() === 'zh';
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  // Update hero ticker labels (preserve 3x loop)
+  document.querySelectorAll('.hero-tag').forEach((el, i) => {
+    const en = HERO_TAGS[i % HERO_TAGS.length];
+    el.textContent = translateFamily(en);
+  });
+  // Update each family layer
+  layerEls.forEach(({ layer }, fIdx) => {
+    const fam = FAMILIES_DATA[fIdx];
+    const badge = layer.querySelector('.family-badge');
+    if (badge) badge.textContent = translateFamily(fam.label);
+    const desc = layer.querySelector('.note-desc');
+    if (desc) desc.textContent = isZh ? FAMILY_DESC_ZH[fam.key] : fam.desc;
+    const linkSpan = layer.querySelector('.note-link span');
+    if (linkSpan) {
+      linkSpan.textContent = isZh
+        ? `${t('families.explore')}${translateFamily(fam.label)}`
+        : `${t('families.explore')} ${fam.label}`;
+    }
+    layer.querySelectorAll('.note-btn').forEach((btn, nIdx) => {
+      const nName = fam.notes[nIdx].name;
+      const comma = nIdx < fam.notes.length - 1 ? (isZh ? '、' : ',') : '';
+      btn.textContent = `${translateNote(nName)}${comma}`;
+    });
+  });
+}
+
+applyFamiliesTranslations();
+window.addEventListener('sb:langchange', applyFamiliesTranslations);
 
 /* ---------- Traced-style Scrubbed Oval Portal + Note Scroll Driver ---------- */
 if (!reduce) {

@@ -7,10 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/styles/catalog.css?v=23" />
+    <link rel="stylesheet" href="/src/styles/i18n.css?v=3" />
     <link rel="stylesheet" href="/src/styles/transitions.css?v=3" />
   </head>
   <body>
@@ -52,24 +53,24 @@
 
         <div class="search-dropdown" id="search-dropdown" hidden>
           <div class="dd-group">
-            <p class="dd-label">Category</p>
+            <p class="dd-label" data-i18n="cat.category">Category</p>
             <div class="dd-pills" id="dd-categories"></div>
           </div>
           <div class="dd-group">
-            <p class="dd-label">Family</p>
+            <p class="dd-label" data-i18n="cat.family">Family</p>
             <div class="dd-pills" id="dd-families"></div>
           </div>
           <div class="dd-group">
-            <p class="dd-label">Key Notes</p>
+            <p class="dd-label" data-i18n="cat.keyNotes">Key Notes</p>
             <div class="dd-pills" id="dd-notes"></div>
           </div>
         </div>
       </div>
 
       <nav class="header-nav" aria-label="Primary">
-        <a href="/families.html">Families</a>
-        <a href="/catalog.html">Library</a>
-        <a href="/quiz.html">Scent Test</a>
+        <a href="/families.html" data-i18n="nav.families">Families</a>
+        <a href="/catalog.html" data-i18n="nav.library">Library</a>
+        <a href="/quiz.html" data-i18n="nav.quiz">Scent Test</a>
       </nav>
     </header>
 
@@ -83,7 +84,7 @@
         <div class="empty-alts" id="empty-alts" hidden>
           <div class="empty-alts-row" id="empty-alts-row"></div>
         </div>
-        <button type="button" class="box lbl" id="empty-clear">Clear all</button>
+        <button type="button" class="box lbl" id="empty-clear" data-i18n="cat.clearAll">Clear all</button>
       </div>
     </section>
 
@@ -95,7 +96,7 @@
       <label class="cap-compare" id="capCompareWrap" hidden>
         <input type="checkbox" id="capCompareCheck" />
         <span class="cap-check-box" aria-hidden="true"></span>
-        <span>Compare</span>
+        <span data-i18n="cat.compare">Compare</span>
       </label>
     </div>
 
@@ -109,7 +110,7 @@
       <span class="cmp-switch-track" aria-hidden="true">
         <span class="cmp-switch-thumb"></span>
       </span>
-      <span>Compare</span>
+      <span data-i18n="cat.compare">Compare</span>
     </button>
 
     <button type="button" class="arrow l" id="prev" aria-label="Previous perfume">
@@ -142,7 +143,7 @@
         <span class="ln credit"><span id="dPerfumer"></span></span>
         <span class="ln">
           <span class="detail-actions">
-            <a class="watch lbl" id="watch" href="#" target="_blank" rel="noopener noreferrer">
+            <a class="watch lbl" id="watch" href="#" target="_blank" rel="noopener noreferrer" data-i18n="cat.viewBrand">
               View on Brand Site ↗
             </a>
             <button type="button" class="compare-toggle lbl" id="dCompareBtn">
@@ -162,7 +163,7 @@
       <div class="cmp-tray-items" id="cmp-tray-items"></div>
       <div class="cmp-tray-actions">
         <button type="button" class="cmp-tray-open" id="cmp-open-btn" disabled>Compare</button>
-        <button type="button" class="cmp-tray-clear" id="cmp-clear-btn">Clear</button>
+        <button type="button" class="cmp-tray-clear" id="cmp-clear-btn" data-i18n="cat.clear">Clear</button>
       </div>
     </div>
 
@@ -174,11 +175,11 @@
         </svg>
       </button>
       <div class="cmp-inner">
-        <h2 class="cmp-heading">Compare</h2>
+        <h2 class="cmp-heading" data-i18n="cat.compareTitle">Compare</h2>
         <div class="cmp-grid" id="cmp-grid"></div>
       </div>
     </div>
 
-    <script type="module" src="/src/catalog.js?v=22"></script>
+    <script type="module" src="/src/catalog.js?v=25"></script>
   </body>
 </html>

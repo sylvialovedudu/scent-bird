@@ -1,5 +1,7 @@
 import { ARCHETYPES, QUIZ_QUESTIONS, computeResult } from './data/quizData.js?v=4';
+import { ARCHETYPES_ZH, QUIZ_QUESTIONS_ZH } from './data/quizDataZh.js?v=1';
 import { ParticleStage } from './components/ParticleStage.js';
+import { mountLangToggle, getLang, t } from './i18n.js?v=2';
 
 const canvas = document.getElementById('particle-canvas');
 const progressLabel = document.getElementById('progress-label');
@@ -12,6 +14,7 @@ const optionsGrid = document.getElementById('options-grid');
 const resultStage = document.getElementById('result-stage');
 
 const stage = new ParticleStage(canvas);
+mountLangToggle('#topbar-right');
 
 let perfumesBySlug = new Map();
 let currentStep = 0;
@@ -58,6 +61,13 @@ function renderQuestion(index, { immediate = false } = {}) {
   optionsGrid.innerHTML = '';
   optionsGrid.classList.toggle('cols-3', q.options.length === 3);
 
+  const isZh = getLang() === 'zh';
+  const qZh = QUIZ_QUESTIONS_ZH[index];
+  const zhOrdinals = ['第一題', '第二題', '第三題', '第四題', '第五題', '第六題', '第七題'];
+  stepEyebrow.textContent = isZh ? zhOrdinals[index] || `第 ${index + 1} 題` : `${t('quiz.question')} ${q.number}`;
+  questionTitle.textContent = isZh && qZh ? qZh.question : q.question;
+  navActionBtn.textContent = t('quiz.back');
+
   q.options.forEach((opt, optIdx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -69,7 +79,7 @@ function renderQuestion(index, { immediate = false } = {}) {
 
     const label = document.createElement('span');
     label.className = 'option-label';
-    label.textContent = opt.label;
+    label.textContent = isZh && qZh ? qZh.options[optIdx] : opt.label;
     btn.appendChild(label);
 
     btn.addEventListener('click', () => handleSelectOption(optIdx, btn));
@@ -162,27 +172,35 @@ function renderResult(archetypeId) {
   currentMode = 'result';
   activeResultId = archetypeId;
   const archetype = ARCHETYPES[archetypeId];
+  const isZh = getLang() === 'zh';
+  const archZh = isZh ? ARCHETYPES_ZH[archetypeId] : null;
   const topPerfumes = archetype.topPicks
     .map((s) => perfumesBySlug.get(s))
     .filter(Boolean);
 
   document.body.classList.remove('mode-quiz');
   document.body.classList.add('mode-result');
-  navActionBtn.textContent = 'Retake Quiz';
+  navActionBtn.textContent = t('quiz.retake');
   navActionBtn.disabled = false;
   resultStage.hidden = false;
+
+  const catLabel = archZh ? archZh.categoryLabel : archetype.categoryLabel;
+  const archName = archZh ? archZh.name : archetype.name;
+  const archTagline = archZh ? archZh.tagline : archetype.tagline;
+  const archDesc = archZh ? archZh.description : archetype.description;
+  const archNotes = archZh ? archZh.notes : archetype.notes;
 
   resultStage.innerHTML = `
     <div class="result-canvas">
       <div class="result-center">
-        <p class="result-kicker">${archetype.categoryLabel} Collection · Your Scent Type</p>
-        <h1 class="result-title">${archetype.name}</h1>
-        <p class="result-tagline">${archetype.tagline}</p>
-        <p class="result-desc">${archetype.description}</p>
+        <p class="result-kicker">${catLabel} ${t('quiz.kickerSuffix')}</p>
+        <h1 class="result-title">${archName}</h1>
+        <p class="result-tagline">${archTagline}</p>
+        <p class="result-desc">${archDesc}</p>
         <div class="note-pills">
-          ${archetype.notes.map((n) => `<span class="note-pill">${n}</span>`).join('')}
+          ${archNotes.map((n) => `<span class="note-pill">${n}</span>`).join('')}
         </div>
-        <a class="result-cta" href="/index.html">View more in Scent Bird</a>
+        <a class="result-cta" href="/index.html">${t('quiz.viewMore')}</a>
       </div>
 
       <div class="float-bottles-row">
@@ -228,5 +246,13 @@ async function init() {
   });
   preloadQuizImages();
 }
+
+window.addEventListener('sb:langchange', () => {
+  if (currentMode === 'result' && activeResultId) {
+    renderResult(activeResultId);
+  } else {
+    renderQuestion(currentStep, { immediate: true });
+  }
+});
 
 init();

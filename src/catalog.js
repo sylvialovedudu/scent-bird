@@ -1,5 +1,17 @@
+import {
+  mountLangToggle,
+  getLang,
+  t,
+  translateNote,
+  translateFamily,
+  translateCategory,
+  formatConcentrationI18n,
+  translateVibe,
+} from './i18n.js?v=2';
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (id) => document.getElementById(id);
+mountLangToggle('.header-nav');
 
 const stage = $('stage');
 const shelf = $('shelf');
@@ -108,15 +120,17 @@ function getActiveNoteTerms() {
 function getMatchedNoteCue(p) {
   const terms = getActiveNoteTerms();
   if (!terms.length) return '';
+  const isZh = getLang() === 'zh';
   const hits = [];
   for (const term of terms) {
-    const t = term.toLowerCase();
+    const tLow = term.toLowerCase();
     const layers = [];
-    if (p.base_notes.some((n) => n.toLowerCase().includes(t))) layers.push('Base');
-    if (p.heart_notes.some((n) => n.toLowerCase().includes(t))) layers.push('Heart');
-    if (p.top_notes.some((n) => n.toLowerCase().includes(t))) layers.push('Top');
+    if (p.base_notes.some((n) => n.toLowerCase().includes(tLow))) layers.push(t('cat.baseNotes'));
+    if (p.heart_notes.some((n) => n.toLowerCase().includes(tLow))) layers.push(t('cat.heartNotes'));
+    if (p.top_notes.some((n) => n.toLowerCase().includes(tLow))) layers.push(t('cat.topNotes'));
     if (layers.length) {
-      const label = term.charAt(0).toUpperCase() + term.slice(1);
+      const enLabel = term.charAt(0).toUpperCase() + term.slice(1);
+      const label = isZh ? translateNote(enLabel) : enLabel;
       hits.push(`${label} · ${layers.join(' / ')}`);
     }
   }
@@ -154,14 +168,14 @@ function applyAlternativeNote(note) {
 
 function renderEmptyState() {
   const q = queryText.trim();
-  emptyMsgEl.textContent = 'No matches found, try another key note';
+  emptyMsgEl.textContent = t('cat.emptyMsg');
   const alts = getAlternativeNotes(q).slice(0, 3);
   emptyAltsRowEl.innerHTML = '';
   alts.forEach((note) => {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'filter-pill';
-    chip.textContent = note;
+    chip.textContent = translateNote(note);
     chip.addEventListener('click', () => applyAlternativeNote(note));
     emptyAltsRowEl.appendChild(chip);
   });
@@ -307,7 +321,7 @@ function setActive(i, dir) {
   active = i;
   const p = items[i];
   swapCaption($('capT'), p.name, dir);
-  swapCaption($('capS'), `${p.brand} · ${p.scent_family}`, dir);
+  swapCaption($('capS'), `${p.brand} · ${translateFamily(p.scent_family)}`, dir);
   swapCaption($('capN'), getMatchedNoteCue(p), dir);
   syncArrows();
   syncShelfCompareCheckbox();
@@ -369,18 +383,18 @@ function renderSelectedTags() {
 
   for (const key of selectedCategories) {
     const c = CATEGORIES.find((x) => x.key === key);
-    if (c) addChip(c.label, () => toggleSet(selectedCategories, key));
+    if (c) addChip(translateCategory(c.key), () => toggleSet(selectedCategories, key));
   }
   for (const key of selectedFamilies) {
     const f = FAMILIES.find((x) => x.key === key);
-    if (f) addChip(f.label, () => toggleSet(selectedFamilies, key));
+    if (f) addChip(translateFamily(f.label), () => toggleSet(selectedFamilies, key));
   }
   for (const label of selectedNotes) {
-    addChip(label, () => toggleSet(selectedNotes, label));
+    addChip(translateNote(label), () => toggleSet(selectedNotes, label));
   }
 
   const hasTags = selectedCategories.size || selectedFamilies.size || selectedNotes.size;
-  searchInput.placeholder = hasTags ? '' : 'What are you looking for';
+  searchInput.placeholder = hasTags ? '' : t('cat.placeholder');
   syncSearchClear();
 }
 
@@ -592,11 +606,11 @@ function openDetail() {
   T = Math.round(T);
 
   const p = items[active];
-  $('dS').textContent = `${p.brand} · ${p.category === 'male' ? 'Men' : p.category === 'female' ? 'Women' : 'Unisex'}`;
+  $('dS').textContent = `${p.brand} · ${translateCategory(p.category)}`;
   $('dT').textContent = p.name;
-  $('dM').textContent = `${p.year}  /  ${formatConcentration(p.concentration)}  /  ${p.scent_family}`;
-  $('dP').textContent = p.vibe;
-  $('dPerfumer').textContent = p.perfumer ? `Perfumer: ${p.perfumer}` : '';
+  $('dM').textContent = `${p.year}  /  ${formatConcentrationI18n(p.concentration)}  /  ${translateFamily(p.scent_family)}`;
+  $('dP').textContent = translateVibe(p);
+  $('dPerfumer').textContent = p.perfumer ? `${t('cat.perfumer')}: ${p.perfumer}` : '';
   $('watch').href = p.source_url;
   syncDetailCompareBtn();
 
@@ -619,19 +633,19 @@ function openDetail() {
 
   $('dNotes').innerHTML = `
     <div class="pyr-col">
-      <p class="pyr-col-label">Top Notes</p>
-      <p class="pyr-col-val">${p.top_notes.join(', ') || '—'}</p>
-      <p class="pyr-time">0–15 min</p>
+      <p class="pyr-col-label">${t('cat.topNotes')}</p>
+      <p class="pyr-col-val">${p.top_notes.map(translateNote).join('、'.slice(0, getLang() === 'zh' ? 1 : 0) || ', ') || '—'}</p>
+      <p class="pyr-time">${t('cat.tTop')}</p>
     </div>
     <div class="pyr-col">
-      <p class="pyr-col-label">Heart Notes</p>
-      <p class="pyr-col-val">${p.heart_notes.join(', ') || '—'}</p>
-      <p class="pyr-time">1–3 hrs</p>
+      <p class="pyr-col-label">${t('cat.heartNotes')}</p>
+      <p class="pyr-col-val">${p.heart_notes.map(translateNote).join(getLang() === 'zh' ? '、' : ', ') || '—'}</p>
+      <p class="pyr-time">${t('cat.tHeart')}</p>
     </div>
     <div class="pyr-col">
-      <p class="pyr-col-label">Base Notes</p>
-      <p class="pyr-col-val">${p.base_notes.join(', ') || '—'}</p>
-      <p class="pyr-time">4+ hrs</p>
+      <p class="pyr-col-label">${t('cat.baseNotes')}</p>
+      <p class="pyr-col-val">${p.base_notes.map(translateNote).join(getLang() === 'zh' ? '、' : ', ') || '—'}</p>
+      <p class="pyr-time">${t('cat.tBase')}</p>
     </div>
   `;
 
@@ -697,7 +711,7 @@ function syncDetailCompareBtn() {
   const slug = items[active].slug;
   const added = compareSlugs.includes(slug);
   dCompareBtn.classList.toggle('is-added', added);
-  dCompareBtn.textContent = added ? 'Added' : 'Compare';
+  dCompareBtn.textContent = added ? t('cat.added') : t('cat.compare');
 }
 
 function syncShelfCompareCheckbox() {
@@ -753,7 +767,7 @@ function renderCompareTray() {
   });
 
   cmpOpenBtn.disabled = selected.length < 2;
-  cmpOpenBtn.textContent = selected.length >= 2 ? `Compare (${selected.length})` : 'Compare';
+  cmpOpenBtn.textContent = selected.length >= 2 ? `${t('cat.compare')} (${selected.length})` : t('cat.compare');
   compareTray.classList.toggle('is-visible', selected.length > 0 && !isCompareOpen);
 }
 
@@ -773,7 +787,7 @@ function renderCompareNotes(notes, shared) {
   return notes
     .map((n) => {
       const isShared = shared.has(n.trim().toLowerCase());
-      return `<span class="cmp-note${isShared ? ' is-shared' : ''}">${n}</span>`;
+      return `<span class="cmp-note${isShared ? ' is-shared' : ''}">${translateNote(n)}</span>`;
     })
     .join('');
 }
@@ -795,26 +809,26 @@ function renderCompareGrid() {
         <div class="cmp-title-block">
           <span class="cmp-brand lbl">${p.brand}</span>
           <h3 class="cmp-name">${p.name}</h3>
-          <span class="cmp-meta">${formatConcentration(p.concentration)} · ${p.scent_family}</span>
+          <span class="cmp-meta">${formatConcentrationI18n(p.concentration)} · ${translateFamily(p.scent_family)}</span>
         </div>
         <div class="cmp-section">
           <div class="cmp-sec-head">
-            <span class="cmp-sec-label">Top Notes</span>
-            <span class="cmp-sec-time">0–15 min</span>
+            <span class="cmp-sec-label">${t('cat.topNotes')}</span>
+            <span class="cmp-sec-time">${t('cat.tTop')}</span>
           </div>
           <div class="cmp-notes">${renderCompareNotes(p.top_notes, shared)}</div>
         </div>
         <div class="cmp-section">
           <div class="cmp-sec-head">
-            <span class="cmp-sec-label">Heart Notes</span>
-            <span class="cmp-sec-time">1–3 hrs</span>
+            <span class="cmp-sec-label">${t('cat.heartNotes')}</span>
+            <span class="cmp-sec-time">${t('cat.tHeart')}</span>
           </div>
           <div class="cmp-notes">${renderCompareNotes(p.heart_notes, shared)}</div>
         </div>
         <div class="cmp-section">
           <div class="cmp-sec-head">
-            <span class="cmp-sec-label">Base Notes</span>
-            <span class="cmp-sec-time">4+ hrs</span>
+            <span class="cmp-sec-label">${t('cat.baseNotes')}</span>
+            <span class="cmp-sec-time">${t('cat.tBase')}</span>
           </div>
           <div class="cmp-notes">${renderCompareNotes(p.base_notes, shared)}</div>
         </div>
@@ -1012,13 +1026,68 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
+function applyCatalogTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  ddCategories.querySelectorAll('.filter-pill').forEach((el) => {
+    el.textContent = translateCategory(el.dataset.val);
+  });
+  ddFamilies.querySelectorAll('.filter-pill').forEach((el) => {
+    const fam = FAMILIES.find((f) => f.key === el.dataset.val);
+    if (fam) el.textContent = translateFamily(fam.label);
+  });
+  ddNotes.querySelectorAll('.note-card').forEach((el) => {
+    const nameEl = el.querySelector('.note-card-name');
+    if (nameEl) nameEl.textContent = translateNote(el.dataset.val);
+  });
+  renderSelectedTags();
+  if (!items.length) renderEmptyState();
+  if (items[active]) {
+    const p = items[active];
+    $('capS').innerHTML = `<span>${p.brand} · ${translateFamily(p.scent_family)}</span>`;
+    $('capN').innerHTML = `<span>${getMatchedNoteCue(p)}</span>`;
+  }
+  syncDetailCompareBtn();
+  renderCompareTray();
+  if (isCompareOpen) renderCompareGrid();
+  if (isOpen && items[active]) {
+    const p = items[active];
+    $('dS').textContent = `${p.brand} · ${translateCategory(p.category)}`;
+    $('dM').textContent = `${p.year}  /  ${formatConcentrationI18n(p.concentration)}  /  ${translateFamily(p.scent_family)}`;
+    $('dP').textContent = translateVibe(p);
+    $('dPerfumer').textContent = p.perfumer ? `${t('cat.perfumer')}: ${p.perfumer}` : '';
+    const sep = getLang() === 'zh' ? '、' : ', ';
+    $('dNotes').innerHTML = `
+      <div class="pyr-col">
+        <p class="pyr-col-label">${t('cat.topNotes')}</p>
+        <p class="pyr-col-val">${p.top_notes.map(translateNote).join(sep) || '—'}</p>
+        <p class="pyr-time">${t('cat.tTop')}</p>
+      </div>
+      <div class="pyr-col">
+        <p class="pyr-col-label">${t('cat.heartNotes')}</p>
+        <p class="pyr-col-val">${p.heart_notes.map(translateNote).join(sep) || '—'}</p>
+        <p class="pyr-time">${t('cat.tHeart')}</p>
+      </div>
+      <div class="pyr-col">
+        <p class="pyr-col-label">${t('cat.baseNotes')}</p>
+        <p class="pyr-col-val">${p.base_notes.map(translateNote).join(sep) || '—'}</p>
+        <p class="pyr-time">${t('cat.tBase')}</p>
+      </div>
+    `;
+  }
+}
+
+window.addEventListener('sb:langchange', applyCatalogTranslations);
+
 async function init() {
   const res = await fetch('/src/data/perfumes.json?v=7', { cache: 'no-store' });
   allPerfumes = await res.json();
   measure();
   buildDropdown();
-  renderSelectedTags();
+  applyCatalogTranslations();
   buildShelf();
+  applyCatalogTranslations();
   if (activeSlug) {
     const targetIdx = items.findIndex((p) => p.slug === activeSlug);
     if (targetIdx >= 0) {

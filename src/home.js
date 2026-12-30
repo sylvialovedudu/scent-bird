@@ -1,4 +1,25 @@
+import { mountLangToggle, t, translateNote } from './i18n.js?v=1';
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+mountLangToggle('.header-nav');
+
+// Cache English ingredient card labels so switching EN <-> 繁 always restores cleanly
+document.querySelectorAll('.ing-label').forEach((el) => {
+  el.dataset.enLabel = el.textContent.trim();
+});
+
+function applyHomeTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    // Skip blur-text nodes here; setupBlurText handles them cleanly
+    if (el.hasAttribute('data-blur-text')) return;
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll('.ing-label').forEach((el) => {
+    el.textContent = translateNote(el.dataset.enLabel);
+  });
+}
+
+applyHomeTranslations();
 
 /* ---------------------------------------------------------
    1. Sticky Header Scroll State
@@ -60,75 +81,57 @@ function splitIntoBlurChars(el, staggerMs = 70) {
   return chars;
 }
 
-function setupBlurText() {
-  const nodes = [...document.querySelectorAll('[data-blur-text]')];
-  if (reduce) return;
-
-  nodes.forEach((el) => {
-    const mode = el.dataset.blurText;
-    const staggerMs = Number(el.dataset.stagger) || 70;
-    const chars = splitIntoBlurChars(el, staggerMs);
-    const totalInMs = chars.length * staggerMs + 420;
-
-    const playIn = () => {
-      chars.forEach((c) => {
-        c.classList.remove('is-out');
-        c.classList.add('is-in');
-      });
-    };
-
-    const playOut = () => {
-      chars.forEach((c) => {
-        c.classList.remove('is-in');
-        c.classList.add('is-out');
-      });
-    };
-
-    const resetInstant = () => {
-      chars.forEach((c) => {
-        c.style.transition = 'none';
-        c.classList.remove('is-in', 'is-out');
-      });
-      void el.offsetWidth;
-      chars.forEach((c) => {
-        c.style.transition = '';
-      });
-    };
-
-    if (mode === 'once') {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(playIn);
-      });
-    } else if (mode === 'loop') {
-      const runCycle = () => {
-        resetInstant();
-        requestAnimationFrame(() => {
-          requestAnimationFrame(playIn);
+function initBlurTextNode(el, instantReveal = false) {
+  const key = el.dataset.i18n;
+  const brKey = el.dataset.i18nBr;
+  if (brKey) {
+    const [k1, k2] = brKey.split('|');
+    el.innerHTML = `${t(k1)}<br />${t(k2)}`;
+  } else if (key) {
+    el.textContent = t(key);
+  }
+  if (reduce || instantReveal) {
+    el.style.opacity = '1';
+    return;
+  }
+  const mode = el.dataset.blurText;
+  const staggerMs = Number(el.dataset.stagger) || 70;
+  const chars = splitIntoBlurChars(el, staggerMs);
+  const playIn = () => {
+    chars.forEach((c) => {
+      c.classList.remove('is-out');
+      c.classList.add('is-in');
+    });
+  };
+  if (mode === 'once') {
+    requestAnimationFrame(() => requestAnimationFrame(playIn));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            playIn();
+            io.unobserve(el);
+          }
         });
-        setTimeout(() => {
-          playOut();
-        }, totalInMs + 2600);
-      };
-      runCycle();
-      setInterval(runCycle, totalInMs + 2600 + chars.length * staggerMs + 700);
-    } else {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              playIn();
-              io.unobserve(el);
-            }
-          });
-        },
-        { threshold: 0.25 }
-      );
-      io.observe(el);
-    }
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(el);
+  }
+}
+
+function setupBlurText(instantReveal = false) {
+  document.querySelectorAll('[data-blur-text]').forEach((el) => {
+    initBlurTextNode(el, instantReveal);
   });
 }
 
 setupBlurText();
+window.addEventListener('sb:langchange', () => {
+  applyHomeTranslations();
+  setupBlurText(true);
+});
 
 /* ---------------------------------------------------------
    2a. Ambi-style 3D Scroll Ingredient Fly-Through

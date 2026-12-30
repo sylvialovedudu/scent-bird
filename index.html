@@ -7,10 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/styles/home.css?v=10" />
+    <link rel="stylesheet" href="/src/styles/i18n.css?v=3" />
     <link rel="stylesheet" href="/src/styles/transitions.css?v=3" />
   </head>
   <body>
@@ -18,9 +19,9 @@
     <header class="site-header" id="site-header">
       <a class="header-brand" href="/index.html">Scent Bird</a>
       <nav class="header-nav" aria-label="Primary">
-        <a href="/families.html">Families</a>
-        <a href="/catalog.html">Library</a>
-        <a href="/quiz.html">Scent Test</a>
+        <a href="/families.html" data-i18n="nav.families">Families</a>
+        <a href="/catalog.html" data-i18n="nav.library">Library</a>
+        <a href="/quiz.html" data-i18n="nav.quiz">Scent Test</a>
       </nav>
     </header>
 
@@ -30,14 +31,14 @@
         <img class="hero-bg" src="/public/home/hero.png" alt="" />
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="hero-content">
-          <h1 class="hero-title" data-blur-text="once" data-stagger="26">
+          <h1 class="hero-title" data-blur-text="once" data-stagger="26" data-i18n="home.heroTitle">
             Scents That Tell Your Story
           </h1>
           <p class="hero-sub">
-            Discover fragrances that resonate with who you are<br />
-            and who you’re becoming.
+            <span data-i18n="home.heroSub1">Discover fragrances that resonate with who you are</span><br />
+            <span data-i18n="home.heroSub2">and who you’re becoming.</span>
           </p>
-          <a class="btn-primary" href="/quiz.html">Take the Scent Test</a>
+          <a class="btn-primary" href="/quiz.html" data-i18n="home.heroCta">Take the Scent Test</a>
         </div>
       </section>
 
@@ -127,11 +128,11 @@
             </a>
           </div>
 
-          <h2 class="statement-title" data-blur-text="view" data-stagger="16">
+          <h2 class="statement-title" data-blur-text="view" data-stagger="16" data-i18n-br="home.statement1|home.statement2">
             The world is full of good smell<br />
             is it all fit to you?
           </h2>
-          <p class="statement-foot">
+          <p class="statement-foot" data-i18n="home.statementFoot">
             The right fragrance is rarely the loudest one in the room.
           </p>
         </div>
@@ -140,7 +141,7 @@
       <!-- Editorial Band 1 -->
       <section class="editorial-band">
         <img class="editorial-bg" src="/public/home/shadow.png" alt="" />
-        <p class="editorial-copy" data-blur-text="view" data-stagger="7">
+        <p class="editorial-copy" data-blur-text="view" data-stagger="7" data-i18n="home.edit1">
           We want to help you find the scent. Perfume is personal. It is not about what is
           trending or what celebrities wear. It is about that feeling when you catch a whiff
           of something and think — this is me.
@@ -150,7 +151,7 @@
       <!-- Editorial Band 2 -->
       <section class="editorial-band align-top-right">
         <img class="editorial-bg" src="/public/home/bottles.png" alt="" />
-        <p class="editorial-copy rise-reveal" data-rise-text>
+        <p class="editorial-copy rise-reveal" data-rise-text data-i18n="home.edit2">
           Every bottle begins as soil, petal, peel, and resin. The ingredients are the story
           before the story.
         </p>
@@ -158,48 +159,48 @@
 
       <!-- Four Families: Sticky scroll-driven showcase (Floral -> Fresh -> Woody -> Oriental) -->
       <section class="families" id="families">
-        <h2 class="families-heading">Four Families.</h2>
+        <h2 class="families-heading" data-i18n="home.familiesHeading">Four Families.</h2>
 
         <div class="families-track" id="families-track">
           <div class="families-sticky">
             <div class="family-index">
               <div class="family-list" id="family-list">
-                <button type="button" data-idx="0" class="is-active">Floral</button>
-                <button type="button" data-idx="1">Fresh</button>
-                <button type="button" data-idx="2">Woody</button>
-                <button type="button" data-idx="3">Oriental</button>
+                <button type="button" data-idx="0" class="is-active" data-i18n="home.famFloral">Floral</button>
+                <button type="button" data-idx="1" data-i18n="home.famFresh">Fresh</button>
+                <button type="button" data-idx="2" data-i18n="home.famWoody">Woody</button>
+                <button type="button" data-idx="3" data-i18n="home.famOriental">Oriental</button>
               </div>
               <a class="btn-outlined" id="family-discover-link" href="/catalog.html?family=floral">
-                Discover Now
+                <span data-i18n="home.discoverNow">Discover Now</span>
                 <img src="/public/home/icon-arrow-forward.svg" alt="" />
               </a>
             </div>
 
             <div class="family-desc-stage" id="family-desc-stage">
               <div class="family-desc-panel is-active" data-idx="0">
-                <h3>The language of petals</h3>
-                <p>
+                <h3 data-i18n="home.famFloralTitle">The language of petals</h3>
+                <p data-i18n="home.famFloralDesc">
                   Rose, jasmine, peony, tuberose. Floral fragrances are romantic and immediate
                   — the scent of being seen, softly.
                 </p>
               </div>
               <div class="family-desc-panel" data-idx="1">
-                <h3>A breath of morning.</h3>
-                <p>
+                <h3 data-i18n="home.famFreshTitle">A breath of morning.</h3>
+                <p data-i18n="home.famFreshDesc">
                   Bergamot, mint, sea salt, green tea. Fresh notes feel like opening a window
                   after rain — clean, awake, beginning.
                 </p>
               </div>
               <div class="family-desc-panel" data-idx="2">
-                <h3>Quiet, rooted, warm.</h3>
-                <p>
+                <h3 data-i18n="home.famWoodyTitle">Quiet, rooted, warm.</h3>
+                <p data-i18n="home.famWoodyDesc">
                   Sandalwood, cedar, vetiver, oud. Woody fragrances hold the room without
                   raising their voice. The scent of conviction.
                 </p>
               </div>
               <div class="family-desc-panel" data-idx="3">
-                <h3>Spice, resin, and dusk.</h3>
-                <p>
+                <h3 data-i18n="home.famOrientalTitle">Spice, resin, and dusk.</h3>
+                <p data-i18n="home.famOrientalDesc">
                   Amber, vanilla, cardamom, incense. Oriental scents are dense and golden —
                   made for slow evenings and second glances.
                 </p>
@@ -226,13 +227,13 @@
 
       <!-- Bottom Quiz CTA -->
       <section class="cta-band">
-        <p class="cta-copy" data-blur-text="view" data-stagger="8">
+        <p class="cta-copy" data-blur-text="view" data-stagger="8" data-i18n="home.ctaCopy">
           Ready to find your scent? Take our scent quiz or explore our collection to discover
           perfumes that feel like they were made for you.
         </p>
         <div class="cta-actions">
-          <a class="btn-primary" href="/quiz.html">Take the Scent Test</a>
-          <a class="btn-outlined" href="/catalog.html">Explore Catalog</a>
+          <a class="btn-primary" href="/quiz.html" data-i18n="home.heroCta">Take the Scent Test</a>
+          <a class="btn-outlined" href="/catalog.html" data-i18n="home.ctaCatalog">Explore Catalog</a>
         </div>
       </section>
     </main>
@@ -247,11 +248,11 @@
         />
       </div>
       <div class="footer-bottom">
-        <span>2026 Scent Bird</span>
+        <span data-i18n="home.footerCopy">2026 Scent Bird</span>
       </div>
     </footer>
 
     <script type="module" src="/src/components/smoothScroll.js?v=2"></script>
-    <script type="module" src="/src/home.js?v=11"></script>
+    <script type="module" src="/src/home.js?v=12"></script>
   </body>
 </html>
